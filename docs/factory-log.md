@@ -78,3 +78,4 @@
 2026-12-13 23:45 README updated: all npm scripts listed (redirects, import:content, each test), done checklist includes test:links
 2026-12-13 23:46 Homepage placeholder flag, comments and CSS removed; build/check/test:seo/test:links pass
 2026-12-13 23:47 Favicon dark-mode contrast fixed: #151517 on #f0916b (7.79:1); light mode unchanged (6.27:1)
+2026-12-13 23:49 T5/T6 result files updated: done, checks_passed true (rerun on main: build, check, test:seo, test:links, test:lighthouse 100s); original notes kept. Main checkout was missing @lhci/cli; ran npm ci
