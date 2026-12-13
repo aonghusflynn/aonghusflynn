@@ -10,4 +10,7 @@ export const REDIRECTS: Record<string, string> = {
   "/category/web-development/javascript/": "/category/javascript/",
   // Existed on WP with no posts.
   "/category/uncategorized/": "/blog/",
+  // WordPress feeds; subscribers move to the new RSS feed.
+  "/feed/": "/rss.xml",
+  "/comments/feed/": "/rss.xml",
 };
