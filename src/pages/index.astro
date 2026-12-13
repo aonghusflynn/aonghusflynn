@@ -13,9 +13,7 @@ const latest = (await getListedPosts()).slice(0, 5);
   <div class="wrap home">
     <section class="measure home__intro" aria-labelledby="home-title">
       <h1 id="home-title">{SITE.name}</h1>
-      {/* PLACEHOLDER: intro copy is written by a human; edit src/lib/home.ts */}
-      <div class:list={["home__lede", { "home__lede--placeholder": HOME.placeholder }]}>
-        {HOME.placeholder && <p class="home__flag">Placeholder: intro to be written</p>}
+      <div class="home__lede">
         {HOME.intro.map((line) => <p>{line}</p>)}
       </div>
       <p class="home__about"><a href="/about/">More about me</a></p>
@@ -40,19 +38,6 @@ const latest = (await getListedPosts()).slice(0, 5);
   }
   .home__lede > * + * {
     margin-block-start: var(--space-s);
-  }
-  .home__lede--placeholder {
-    padding: var(--space-s) var(--space-m);
-    border: 2px dashed var(--color-accent);
-    border-radius: var(--radius);
-  }
-  .home__flag {
-    font-family: var(--font-ui);
-    font-size: var(--step--1);
-    font-weight: var(--weight-bold);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--color-accent-strong);
   }
   .home__about {
     margin-block-start: var(--space-m);
