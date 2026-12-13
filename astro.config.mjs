@@ -2,6 +2,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import { satteri } from "@astrojs/markdown-satteri";
+import { proseImageSizes, wrapTables } from "./src/lib/markdown-plugins.ts";
 
 /**
  * Paths that build as noindex and so stay out of the sitemap: archived posts
@@ -60,10 +62,11 @@ export default defineConfig({
     }),
   ],
   image: {
-    // Markdown images get srcset/sizes too.
+    // Markdown images get srcset too; sizes come from proseImageSizes.
     layout: "constrained",
   },
   markdown: {
+    processor: satteri({ hastPlugins: [wrapTables, proseImageSizes] }),
     shikiConfig: {
       themes: { light: "github-light-high-contrast", dark: "github-dark-high-contrast" },
     },

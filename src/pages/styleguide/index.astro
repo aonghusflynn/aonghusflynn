@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { Content as Sample } from "../../styleguide/sample.md";
+import { PROSE_SIZES } from "../../lib/image-sizes";
 import photo from "../../assets/styleguide/sample-photo.jpg";
 import "../../styles/prose.css";
 
@@ -92,8 +93,8 @@ const spaces = ["3xs", "2xs", "xs", "s", "m", "l", "xl", "2xl", "3xl"];
           <Image
             src={photo}
             alt="A bottle on a wall in the foreground, with a church spire out of focus against a blue sky behind it"
-            widths={[480, 720, 1080]}
-            sizes="(min-width: 48rem) 68ch, 100vw"
+            widths={[480, 752, 1080, 1504]}
+            sizes={PROSE_SIZES}
           />
           <figcaption>Figures use the Astro Image component with a caption below.</figcaption>
         </figure>
