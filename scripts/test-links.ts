@@ -4,7 +4,7 @@
  * 1. Every internal link in dist/ HTML (href, src, srcset, poster, plus
  *    same-origin absolute URLs) resolves, and any #fragment exists on the target page.
  * 2. Every URL in sitemap-*.xml and rss.xml resolves to a real page (200, not a redirect).
- * 3. Every rule in dist/_redirects points at a real page or file, e.g. /feed/ -> /rss.xml
+ * 3. Every rule in dist/_redirects points at a real page or .xml feed, e.g. /feed/ -> /rss.xml
  *    (no chains, no loops, no 404 targets).
  * 4. Every old WordPress URL (content-export/inventory.csv, plus the category
  *    archives in content-export/raw/categories.json) returns 200 or a 301 to a real page.
@@ -222,9 +222,12 @@ for (const [from, { to, status }] of redirects) {
   if (![301, 308].includes(status)) fail("_redirects", "not-permanent", `${from} -> ${to} is ${status}, expected 301`);
   const { chain, final } = follow(from);
   if (chain.length > 2) fail("_redirects", "redirect-chain", chain.join(" -> "));
-  // A page, or a file such as /rss.xml (/feed/ -> /rss.xml).
-  if (final.kind !== "page" && final.kind !== "asset") {
-    fail("_redirects", "bad-target", `${from} -> ${chain.join(" -> ")} ends at ${final.kind}`);
+  // A page, or a feed such as /rss.xml (/feed/ -> /rss.xml). Not images, CSS or
+  // other assets: a redirect that lands on one of those is a mistake.
+  const ok = final.kind === "page" || (final.kind === "asset" && final.file.endsWith(".xml"));
+  if (!ok) {
+    const what = final.kind === "asset" ? `non-XML file ${chain.at(-1)}` : final.kind;
+    fail("_redirects", "bad-target", `${from} -> ${chain.join(" -> ")} ends at ${what}`);
   }
 }
 
