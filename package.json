@@ -11,6 +11,8 @@
     "build": "astro build",
     "check": "astro check",
     "preview": "astro preview",
+    "redirects": "node scripts/write-redirects.ts",
+    "test:seo": "node scripts/check-seo.ts",
     "astro": "astro",
     "import:content": "python3 scripts/import_content.py"
   },

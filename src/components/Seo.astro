@@ -1,9 +1,10 @@
 ---
 /**
  * Head metadata: title, description, canonical, Open Graph and Twitter card.
- * T5 extends this (JSON-LD etc.); keep the props stable.
+ * plus optional JSON-LD (src/lib/schema.ts).
  */
 import { SITE } from "../lib/site";
+import type { JsonLd } from "../lib/schema";
 
 export interface Props {
   title: string;
@@ -11,11 +12,13 @@ export interface Props {
   /** Absolute or root-relative. Defaults to the current path on the site origin. */
   canonical?: string | URL;
   /** Root-relative or absolute URL of a share image, ideally 1200x630. */
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; width?: number; height?: number };
   type?: "website" | "article";
   noindex?: boolean;
   publishedTime?: Date;
   modifiedTime?: Date;
+  /** schema.org data, one object or several. */
+  jsonLd?: JsonLd | JsonLd[];
 }
 
 const {
@@ -27,12 +30,16 @@ const {
   noindex = false,
   publishedTime,
   modifiedTime,
+  jsonLd,
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://www.aonghusflynn.com");
 const canonicalURL = new URL(canonical ?? Astro.url.pathname, site);
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const imageURL = image ? new URL(image.src, site) : undefined;
+const imageAlt = image?.alt.trim();
+// "<" escaped so the JSON can never close the script element early.
+const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
 ---
 
 <title>{fullTitle}</title>
@@ -47,7 +54,9 @@ const imageURL = image ? new URL(image.src, site) : undefined;
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
 {imageURL && <meta property="og:image" content={imageURL} />}
-{image && <meta property="og:image:alt" content={image.alt} />}
+{image?.width && <meta property="og:image:width" content={String(image.width)} />}
+{image?.height && <meta property="og:image:height" content={String(image.height)} />}
+{imageAlt && <meta property="og:image:alt" content={imageAlt} />}
 {type === "article" && publishedTime && (
   <meta property="article:published_time" content={publishedTime.toISOString()} />
 )}
@@ -59,4 +68,6 @@ const imageURL = image ? new URL(image.src, site) : undefined;
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 {imageURL && <meta name="twitter:image" content={imageURL} />}
-{image && <meta name="twitter:image:alt" content={image.alt} />}
+{imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
+
+{ldJson && <script is:inline type="application/ld+json" set:html={ldJson} />}

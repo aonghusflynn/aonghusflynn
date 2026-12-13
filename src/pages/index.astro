@@ -4,11 +4,12 @@ import PostList from "../components/PostList.astro";
 import { getListedPosts } from "../lib/content";
 import { HOME } from "../lib/home";
 import { SITE } from "../lib/site";
+import { person } from "../lib/schema";
 
 const latest = (await getListedPosts()).slice(0, 5);
 ---
 
-<BaseLayout title={SITE.name} description={HOME.description}>
+<BaseLayout title={SITE.name} description={HOME.description} jsonLd={person()}>
   <div class="wrap home">
     <section class="measure home__intro" aria-labelledby="home-title">
       <h1 id="home-title">{SITE.name}</h1>
