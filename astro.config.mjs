@@ -27,8 +27,11 @@ export default defineConfig({
   output: "static",
   // Old WordPress URLs that moved (src/lib/redirects.ts). Static builds emit a
   // meta-refresh page; Cloudflare serves the real 301s from public/_redirects
-  // (npm run redirects).
-  redirects: REDIRECTS,
+  // (npm run redirects). File targets such as /rss.xml are left out: with
+  // trailingSlash "always" Astro would point the stub at /rss.xml/, which 404s.
+  redirects: Object.fromEntries(
+    Object.entries(REDIRECTS).filter(([, to]) => to.endsWith("/")),
+  ),
   integrations: [
     sitemap({
       // Noindex pages (styleguide, archived posts, empty categories) stay out.
