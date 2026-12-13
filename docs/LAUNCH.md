@@ -197,7 +197,10 @@ its own step, days before the cutover, so that nothing changes for visitors:
    `dig +noall +answer aonghusflynn.com DS` returns nothing and the recorded DS
    TTL has passed. If you change nameservers while the old DS record is still
    published, resolvers that validate DNSSEC cannot resolve the domain at all
-   (web and email) until it expires. If there is no DS record, skip this step.
+   (web and email) until it expires. If the registrar is also your current DNS
+   host, remove the DS record first. Turn off zone signing only after the DS
+   TTL has passed, if the panel lets you separate the two steps. If there is
+   no DS record, skip this step.
 2. Cloudflare dashboard → **Add a domain** → `aonghusflynn.com` → Free plan.
 3. Compare the imported records with your record from 3.1, line by line,
    especially MX and TXT. Add anything missing. Set the apex and `www` records
@@ -258,7 +261,10 @@ and push.
 1. **DNS → Records**: edit the apex and `www` records back to exactly what you
    recorded in 3.1 (type, value, TTL), as **DNS only** (grey cloud). This
    replaces the CNAMEs to `<project>.pages.dev`. Do this first, so traffic goes to
-   WordPress straight away.
+   WordPress straight away. If the recorded type differs from the current one
+   (for example, an A record was recorded but the record is now a CNAME), you
+   cannot edit it in place. Delete the current record, then add the recorded one
+   straight away.
 2. Disable the apex → www Redirect Rule (3.3 step 1), so the apex behaves as it did
    on WordPress.
 3. Only then go to Pages project → **Custom domains** and remove `www.aonghusflynn.com`
@@ -269,14 +275,19 @@ and push.
 4. **Caching → Purge Everything.**
 5. Check with `dig` and `curl -sI` that the answers match your 3.1 record.
 6. Moving the nameservers back to the old provider is only needed if Cloudflare
-   DNS itself is the problem. **DNSSEC first:** if you enabled DNSSEC on
-   Cloudflare (3.2 step 6), remove the DS record at the registrar and disable
-   DNSSEC in Cloudflare. Wait until `dig +noall +answer aonghusflynn.com DS`
-   returns nothing and the DS TTL has passed. Otherwise validating resolvers
-   cannot resolve the domain after the switch. Then restore the recorded
-   nameservers at the registrar; this can take up to 24–48 h to propagate. Turn
-   DNSSEC back on with the old provider afterwards if you want it, using the
-   DS record that provider gives you, not the one recorded in 3.1.
+   DNS itself is the problem. **DNSSEC first**, if you enabled it on Cloudflare
+   (3.2 step 6), in this order:
+   1. Remove the DS record at the registrar.
+   2. Wait until `dig +noall +answer aonghusflynn.com DS` returns nothing **and**
+      the DS TTL has passed.
+   3. Only then disable DNSSEC in Cloudflare. If you disable it while the DS
+      record is still cached, the zone is published unsigned while resolvers
+      still expect signatures, and they fail it.
+   4. Then restore the recorded nameservers at the registrar. This can take
+      up to 24–48 h to propagate.
+
+   If you want DNSSEC again afterwards, turn it on with the old provider and use
+   the DS record that provider gives you, not the one recorded in 3.1.
 
 [pages-404]: https://developers.cloudflare.com/pages/configuration/serving-pages/#not-found-behavior
 [direct-upload]: https://developers.cloudflare.com/pages/get-started/direct-upload/
