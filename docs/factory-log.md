@@ -69,3 +69,7 @@
 - 2026-12-13 20:57 foreman: merged T8 into main (--no-ff), removed wt-T8 and branch T8, closed panes w4:pG and w4:pH. T8 status blocked on human steps (404 page, deploy, DNS). Factory stopped at T8 gate.
 - 2026-12-13 21:47 Aonghus: add 404 ticket and push main; foreman wrote tickets/T9-404.md (blocked on 404 copy from Aonghus) and pushed main
 - 2026-12-13 22:17 Aonghus: approved draft 404 copy and /feed/, /comments/feed/ -> /rss.xml redirects; added to T9 ticket
+- 2026-12-13 22:17 foreman: worktree ../wt-T9; builder build-t9 in pane w4:pJ
+- 2026-12-13 22:20 build-t9: done (683325f); foreman reran build (27 pages), check, test:seo, test:links (pass), verified copy verbatim, noindex, not in sitemap; review-t9 in pane w4:pK
+- 2026-12-13 22:21 review-t9: APPROVE (683325f), 5 non-blocking notes
+- 2026-12-13 22:21 foreman: merged T9 into main (--no-ff), removed wt-T9 and branch T9, closed panes w4:pJ and w4:pK, pushed main
