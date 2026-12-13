@@ -11,7 +11,8 @@
     "build": "astro build",
     "check": "astro check",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "import:content": "python3 scripts/import_content.py"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
