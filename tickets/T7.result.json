@@ -1,7 +1,7 @@
 {
   "ticket": "T7",
-  "status": "blocked",
-  "branch": "T7",
-  "checks_passed": false,
-  "notes": "Verdict: BLOCK (full findings in docs/T7-review.md). All engineering checks pass: npm ci, npm run build (26 pages), npm run check (0 errors/warnings/hints), npm run test:links (579 internal links, 4 redirects, 22 old URLs, 0 failures), and npm run test:lighthouse (100/100/100/100 mobile median across /, /blog/, /2019/01/12/component-based-web-systems/, /about/). Verified zero client JS, no AdSense/GTM/third-party scripts, all images via astro:assets, no edited prose vs content-export/, content-export/ untouched, and no secrets. Blocked strictly on human-owned homepage copy in src/lib/home.ts:6-14 (placeholder intro rendered by src/pages/index.astro:17-20 and placeholder meta description causing npm run test:seo to exit 1 with '/: placeholder description'). Replace HOME.intro and HOME.description and set placeholder: false in src/lib/home.ts to unblock; see docs/T7-review.md for pre-launch human content items (About rewrite, Privacy Policy rewrite, Portfolio alt text/gallery rebuild, content review statuses) and minor non-blocking notes."
+  "status": "done",
+  "branch": "T7-recheck",
+  "checks_passed": true,
+  "notes": "Verdict: PASS (full findings in docs/T7-review.md). Commit ec60fab resolved the prior homepage placeholder copy blocker in src/lib/home.ts:7-13; built dist/index.html renders the intro and meta/OG/Twitter descriptions cleanly with no placeholder markup. All checks pass: npm ci (518 packages), npm run build (26 pages, 157 image variants), npm run check (37 files, 0 errors/warnings/hints), npm run test:seo (26 pages OK), npm run test:links (579 internal links, 4 redirects, 22 old URLs, 0 failures), and npm run test:lighthouse (100/100/100/100 across all 12 mobile runs on /, /blog/, /2019/01/12/component-based-web-systems/, /about/). Verified URL preservation, SEO tags, accessibility, zero client JS, no AdSense/GTM/third-party scripts, all images via astro:assets, no edited prose vs content-export/, content-export/ untouched, and no secrets. Non-blocking cleanup notes and pre-launch human content items are recorded in docs/T7-review.md."
 }
