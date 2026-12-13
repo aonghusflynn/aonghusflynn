@@ -1,0 +1,76 @@
+/*
+ * Design tokens. Everything visual should come from here.
+ * Light is the default; dark comes from prefers-color-scheme.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Type families: system stacks, no web-font requests */
+  --font-body: "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text",
+    Cambria, Georgia, serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+
+  /* Type scale: minor third (1.2) on a fluid 18-20px base */
+  --step--2: 0.694rem;
+  --step--1: 0.833rem;
+  --step-0: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
+  --step-1: clamp(1.35rem, 1.27rem + 0.4vw, 1.5rem);
+  --step-2: clamp(1.62rem, 1.5rem + 0.6vw, 1.8rem);
+  --step-3: clamp(1.94rem, 1.75rem + 0.95vw, 2.16rem);
+  --step-4: clamp(2.2rem, 1.9rem + 1.5vw, 2.6rem);
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-body: 1.65;
+
+  --weight-regular: 400;
+  --weight-bold: 700;
+
+  /* Spacing scale (rem, so it follows user font size) */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 6rem;
+
+  /* Layout */
+  --measure: 68ch;
+  --wrap: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --radius: 4px;
+  --border-width: 1px;
+
+  /* Colour: light */
+  --color-bg: #fbfaf7;
+  --color-surface: #f1eee7;
+  --color-text: #1d1c1a;
+  --color-text-muted: #5b5750;
+  --color-border: #dcd6ca;
+  --color-accent: #a63f1b;
+  --color-accent-strong: #7f2e10;
+  --color-accent-soft: #f6e4dc;
+  --color-focus: #a63f1b;
+  --color-selection: #f3d5c8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #151517;
+    --color-surface: #1f1f23;
+    --color-text: #e9e6e0;
+    --color-text-muted: #a9a49b;
+    --color-border: #37363b;
+    --color-accent: #f0916b;
+    --color-accent-strong: #f8b79b;
+    --color-accent-soft: #3a241c;
+    --color-focus: #f0916b;
+    --color-selection: #5a3324;
+  }
+}

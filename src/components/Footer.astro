@@ -1,0 +1,44 @@
+---
+import { SITE } from "../lib/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>&copy; {year} {SITE.name}</p>
+    <ul class="site-footer__links" role="list">
+      <li><a href="/rss.xml">RSS</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-block-start: var(--space-3xl);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-m);
+    padding-block: var(--space-l);
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+  .site-footer__links {
+    display: flex;
+    gap: var(--space-m);
+    padding: 0;
+    list-style: none;
+  }
+  .site-footer a {
+    color: var(--color-text-muted);
+  }
+  .site-footer a:hover {
+    color: var(--color-accent);
+  }
+</style>

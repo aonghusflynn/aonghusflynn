@@ -1,0 +1,202 @@
+---
+/**
+ * Blog post: title, date, reading time, categories, optional hero, body, prev/next.
+ * T4 supplies the props from the posts collection.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import BaseLayout from "./BaseLayout.astro";
+import { formatDate } from "../lib/format";
+import "../styles/prose.css";
+
+interface Link {
+  href: string;
+  title: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  /** Minutes; see readingTime() in src/lib/format.ts. */
+  readingTime: number;
+  categories?: { name: string; href: string }[];
+  heroImage?: { src: ImageMetadata; alt: string };
+  prev?: Link;
+  next?: Link;
+  canonical?: string | URL;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  readingTime,
+  categories = [],
+  heroImage,
+  prev,
+  next,
+  canonical,
+  noindex,
+} = Astro.props;
+
+const showUpdated =
+  updatedDate && formatDate(updatedDate) !== formatDate(pubDate);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  noindex={noindex}
+  type="article"
+  publishedTime={pubDate}
+  modifiedTime={updatedDate}
+  image={heroImage ? { src: heroImage.src.src, alt: heroImage.alt } : undefined}
+>
+  <article class="wrap post">
+    <header class="measure post__header">
+      <h1>{title}</h1>
+      <p class="meta post__meta">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{readingTime} min read</span>
+        {
+          showUpdated && updatedDate && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+              </span>
+            </>
+          )
+        }
+      </p>
+      {
+        categories.length > 0 && (
+          <ul class="post__categories" role="list" aria-label="Categories">
+            {categories.map((c) => (
+              <li>
+                <a href={c.href}>{c.name}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    {
+      heroImage && (
+        <Image
+          class="post__hero"
+          src={heroImage.src}
+          alt={heroImage.alt}
+          widths={[720, 1080, 1440]}
+          sizes="(min-width: 72rem) 68rem, 100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      )
+    }
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    {
+      (prev || next) && (
+        <nav class="measure post__pager" aria-label="More posts">
+          {prev ? (
+            <a class="post__pager-link" href={prev.href} rel="prev">
+              <span class="meta">Previous</span>
+              <span>{prev.title}</span>
+            </a>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <a class="post__pager-link post__pager-link--next" href={next.href} rel="next">
+              <span class="meta">Next</span>
+              <span>{next.title}</span>
+            </a>
+          )}
+        </nav>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .post {
+    padding-block-start: var(--space-2xl);
+  }
+  .post__header {
+    margin-block-end: var(--space-xl);
+  }
+  .post__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin-block-start: var(--space-s);
+  }
+  .post__categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin-block-start: var(--space-s);
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+  }
+  .post__categories a {
+    display: inline-block;
+    padding: var(--space-3xs) var(--space-2xs);
+    border-radius: var(--radius);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-strong);
+    text-decoration: none;
+  }
+  .post__categories a:hover {
+    text-decoration: underline;
+  }
+  .post__hero {
+    width: 100%;
+    max-width: calc(var(--measure) + 10rem);
+    margin: 0 auto var(--space-xl);
+    border-radius: var(--radius);
+  }
+  .post__pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-m);
+    margin-block-start: var(--space-2xl);
+    padding-block-start: var(--space-l);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .post__pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    line-height: var(--leading-snug);
+    text-decoration: none;
+  }
+  .post__pager-link:hover > span:last-child {
+    text-decoration: underline;
+  }
+  .post__pager-link--next {
+    grid-column: 2;
+    text-align: end;
+  }
+  @media (max-width: 36rem) {
+    .post__pager {
+      grid-template-columns: 1fr;
+    }
+    .post__pager-link--next {
+      grid-column: 1;
+    }
+  }
+</style>
