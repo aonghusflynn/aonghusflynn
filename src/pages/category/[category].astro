@@ -1,0 +1,57 @@
+---
+/** Category archives at the old WordPress paths, /category/<slug>/. */
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostList from "../../components/PostList.astro";
+import CategoryNav from "../../components/CategoryNav.astro";
+import { getAllCategories, getListedPosts } from "../../lib/content";
+import { SITE } from "../../lib/site";
+
+export const getStaticPaths = (async () => {
+  const listed = await getListedPosts();
+  return (await getAllCategories()).map(({ name, slug }) => ({
+    params: { category: slug },
+    props: { name, posts: listed.filter((p) => p.data.categories.includes(name)) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { name, posts } = Astro.props;
+const { category } = Astro.params;
+---
+
+<BaseLayout
+  title={`${name} posts`}
+  description={`Posts by ${SITE.name} in the ${name} category, newest first.`}
+  noindex={posts.length === 0}
+>
+  <div class="wrap listing">
+    <header class="measure listing__header">
+      <p class="meta"><a href="/blog/">Blog</a> / Category</p>
+      <h1>{name}</h1>
+      <CategoryNav current={category} />
+    </header>
+    <div class="measure">
+      {
+        posts.length > 0 ? (
+          <PostList posts={posts} />
+        ) : (
+          <p>
+            No posts in this category right now. See <a href="/blog/">all posts</a>.
+          </p>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .listing {
+    padding-block-start: var(--space-2xl);
+  }
+  .listing__header {
+    margin-block-end: var(--space-xl);
+  }
+  .listing__header h1 {
+    margin-block-start: var(--space-2xs);
+  }
+</style>

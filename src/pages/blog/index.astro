@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostList from "../../components/PostList.astro";
+import CategoryNav from "../../components/CategoryNav.astro";
+import { getListedPosts } from "../../lib/content";
+import { SITE } from "../../lib/site";
+
+const posts = await getListedPosts();
+---
+
+<BaseLayout
+  title="Blog"
+  description={`All posts by ${SITE.name}, newest first, with links to each category.`}
+>
+  <div class="wrap listing">
+    <header class="measure listing__header">
+      <h1>Blog</h1>
+      <CategoryNav />
+    </header>
+    <div class="measure">
+      <PostList posts={posts} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .listing {
+    padding-block-start: var(--space-2xl);
+  }
+  .listing__header {
+    margin-block-end: var(--space-xl);
+  }
+</style>
