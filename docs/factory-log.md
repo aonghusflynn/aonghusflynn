@@ -67,3 +67,4 @@
 - 2026-12-13 20:56 build-t8: fix committed (0bab52c); build, check, test:links pass; review-t8 re-review requested
 - 2026-12-13 20:57 review-t8: APPROVE (0bab52c)
 - 2026-12-13 20:57 foreman: merged T8 into main (--no-ff), removed wt-T8 and branch T8, closed panes w4:pG and w4:pH. T8 status blocked on human steps (404 page, deploy, DNS). Factory stopped at T8 gate.
+- 2026-12-13 21:47 Aonghus: add 404 ticket and push main; foreman wrote tickets/T9-404.md (blocked on 404 copy from Aonghus) and pushed main
