@@ -57,3 +57,13 @@
 - 2026-12-13 20:32 foreman: T7 re-review: worktree ../wt-T7 (branch T7-recheck) from ec60fab; review-t7 (agy, gemini-4-neon-high) in pane w4:pF
 - 2026-12-13 20:36 review-t7 (agy, Gemini 4 Neon): PASS (9082cda) after homepage copy
 - 2026-12-13 20:36 foreman: merged T7-recheck into main (--no-ff), removed wt-T7 and branch T7-recheck, closed pane w4:pF. T8 next (human-gated).
+- 2026-12-13 20:46 Aonghus: chose Cloudflare Pages (free tier) for T8
+- 2026-12-13 20:46 foreman: worktree ../wt-T8 from 376e100; integrator build-t8 in pane w4:pG (prepare only: no deploy, no Cloudflare, no DNS)
+- 2026-12-13 20:52 build-t8: done (489323c), status blocked on human steps; found no 404 page
+- 2026-12-13 20:52 foreman: build, check, test:seo, test:links pass in wt-T8; review-t8 started in pane w4:pH
+- 2026-12-13 20:54 review-t8: REQUIRED FIXES (DNSSEC handling in LAUNCH.md) + 3 recommended (CAA, cutover order, rollback order); sent all to build-t8
+- 2026-12-13 20:55 build-t8: fixes committed (55642d0); foreman reran build, check, test:seo, test:links (pass); review-t8 re-review requested
+- 2026-12-13 20:56 review-t8: re-review, 1 required fix left (rollback DNSSEC order) + 2 nits; sent to build-t8
+- 2026-12-13 20:56 build-t8: fix committed (0bab52c); build, check, test:links pass; review-t8 re-review requested
+- 2026-12-13 20:57 review-t8: APPROVE (0bab52c)
+- 2026-12-13 20:57 foreman: merged T8 into main (--no-ff), removed wt-T8 and branch T8, closed panes w4:pG and w4:pH. T8 status blocked on human steps (404 page, deploy, DNS). Factory stopped at T8 gate.
