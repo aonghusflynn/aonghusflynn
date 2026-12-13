@@ -32,3 +32,23 @@
 - 2026-12-13 19:04 foreman: build, check and test:seo pass in wt-T5 (26 pages); review-t5 started in pane w4:pB on 3acaef8...T5; closed review-t4 pane w4:pA
 - 2026-12-13 19:06 review-t5: REQUIRED FIXES (5 in scripts/check-seo.ts: placeholder copy passes, canonical self-match, robots Disallow, sitemap completeness, _redirects staleness) + 2 should-fix; output itself correct. Reported to Aonghus.
 - 2026-12-13 19:17 foreman: Aonghus asked to start T6. Before starting, found more outside actions: T5 review fixes committed 19:09 (5bcb608), merged into main 19:10 (e727fb6), main and T5 branch pushed to origin 19:12; T5 marked blocked on homepage copy; wt-T4/wt-T5 worktrees and local T4/T5 branches removed. T6 not started; reported to Aonghus.
+- 2026-12-13 19:19 foreman: main moved to b817b14 (outside actor committed and pushed docs/factory-log.md at 19:18)
+- 2026-12-13 19:19 Aonghus: start T6 (repeated after risks raised); placeholder test:seo failure treated as known exception
+- 2026-12-13 19:19 foreman: worktree ../wt-T6 from b817b14; tester build-t6 in pane w4:pC; closed stale panes w4:p9, w4:pB
+- 2026-12-13 19:26 build-t6: done (60c4082); checks_passed false only for known placeholder exception
+- 2026-12-13 19:26 foreman: reran in wt-T6: build, check, test:links (579 links, 22 old URLs, 0 failures), test:lighthouse (all assertions pass) pass; test:seo fails only on placeholder
+- 2026-12-13 19:26 foreman: review-t6 started in pane w4:pD
+- 2026-12-13 19:34 review-t6: REQUIRED FIXES (test:lighthouse can audit the wrong server on :4322); test:links verified against 23 planted faults
+- 2026-12-13 19:34 foreman: sent fixes to build-t6
+- 2026-12-13 19:40 build-t6: fixes committed (b633301)
+- 2026-12-13 19:40 foreman: reran build, check, test:links, test:lighthouse (pass); test:lighthouse fails fast with port 4322 occupied; test:seo only placeholder; review-t6 re-review requested
+- 2026-12-13 19:43 review-t6: APPROVE on re-review (b633301)
+- 2026-12-13 19:43 foreman: merged T6 into main (--no-ff), removed wt-T6 and branch T6, closed panes w4:pC and w4:pD
+- 2026-12-13 19:44 Aonghus: start T7 with Gemini
+- 2026-12-13 19:44 foreman: worktree ../wt-T7 from a7115ed; review-t7 (gemini) in pane w4:pE, reviewing 4346fd4...HEAD
+- 2026-12-13 19:46 review-t7: Gemini API 403 PERMISSION_DENIED / SUBSCRIPTION_REQUIRED (no valid license); no review done. Reported to Aonghus.
+- 2026-12-13 19:48 foreman: quit Gemini in w4:pE; started Antigravity (agy) as review-t7; blocked on folder-trust prompt for wt-T7 (left for Aonghus). agy model shown: Claude Opus 5.5 (Low).
+- 2026-12-13 19:51 Aonghus: Antigravity running Gemini 4 Neon in w4:pE; foreman renamed it review-t7 and sent the T7 review prompt
+- 2026-12-13 19:52 review-t7: blocked on Antigravity file-access prompt for wt-T7/.git (Herdr reported idle); left for Aonghus
+- 2026-12-13 19:58 review-t7 (Antigravity, Gemini 4 Neon): BLOCK (8ce2621) on homepage placeholder copy only; all engineering checks pass. Not merged; reported to Aonghus.
+- 2026-12-13 20:00 Aonghus: merge T7 review into main; foreman merged T7 (--no-ff), removed wt-T7 and branch T7, closed pane w4:pE. T7 status blocked on homepage copy; T8 waiting.
