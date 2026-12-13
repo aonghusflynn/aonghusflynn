@@ -1,9 +1,12 @@
 ---
 /**
  * Served by Cloudflare Pages (dist/404.html) with a 404 status for any unknown
- * URL. noindex keeps it out of the sitemap. Links are root-relative because the
- * page is served at whatever path was requested. Canonical is the built file
- * (dist/404.html); Astro's default would be /404/, which does not exist. Copy approved by Aonghus (T9).
+ * URL. @astrojs/sitemap leaves 404 routes out on its own; the noindex filter in
+ * astro.config.mjs never sees this page, because it looks for dist/404/index.html.
+ * noindex is for crawlers that reach it anyway. Links are root-relative because
+ * the page is served at whatever path was requested. Canonical is the built file
+ * (dist/404.html); Astro's default would be /404/, which does not exist.
+ * Copy approved by Aonghus (T9).
  */
 import PageLayout from "../layouts/PageLayout.astro";
 ---
