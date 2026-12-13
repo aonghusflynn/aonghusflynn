@@ -1,0 +1,11 @@
+# old_path new_path status  (identical paths need no redirect; edit new_path where URLs change)
+/portfolio/ /portfolio/ 301
+/privacy-policy-2/ /privacy-policy-2/ 301
+/2021/11/08/killiney-hill/ /2021/11/08/killiney-hill/ 301
+/cv/ /cv/ 301
+/2020/02/01/optimize-your-websites-robot-experience-with-metadata/ /2020/02/01/optimize-your-websites-robot-experience-with-metadata/ 301
+/2020/02/01/running-a-web-team-for-internet-marketing/ /2020/02/01/running-a-web-team-for-internet-marketing/ 301
+/2019/07/20/interaction-bank-building-and-protecting-your-brand/ /2019/07/20/interaction-bank-building-and-protecting-your-brand/ 301
+/2019/01/26/micro-adventures-live-life-to-the-80-max/ /2019/01/26/micro-adventures-live-life-to-the-80-max/ 301
+/2019/01/13/rituals/ /2019/01/13/rituals/ 301
+/2019/01/12/component-based-web-systems/ /2019/01/12/component-based-web-systems/ 301
