@@ -1,0 +1,7 @@
+{
+  "ticket": "T1",
+  "status": "done",
+  "branch": "T1",
+  "checks_passed": true,
+  "notes": "Astro 7.5.1 scaffold at repo root (tsconfig extends astro/tsconfigs/strict; content-export excluded). astro.config.mjs: site https://www.aonghusflynn.com, trailingSlash always, output static, @astrojs/sitemap integration. @astrojs/rss and @astrojs/check installed. Scripts: dev, build, check, preview. TypeScript pinned to ^6 because @astrojs/check 0.9.12 peer-requires TS ^5 || ^6 (TS 7 is latest). Astro needs Node >= 22.23.4; .nvmrc = 24. npm run build && npm run check pass on a clean clone with npm ci (0 errors/warnings). src/pages/index.astro is a placeholder with no SEO meta yet (T3/T5). npm audit reports 4 moderate advisories via astro's svgo dependency; no non-breaking fix is available, so they were left as is."
+}
