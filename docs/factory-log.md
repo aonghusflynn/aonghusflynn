@@ -73,3 +73,4 @@
 - 2026-12-13 22:20 build-t9: done (683325f); foreman reran build (27 pages), check, test:seo, test:links (pass), verified copy verbatim, noindex, not in sitemap; review-t9 in pane w4:pK
 - 2026-12-13 22:21 review-t9: APPROVE (683325f), 5 non-blocking notes
 - 2026-12-13 22:21 foreman: merged T9 into main (--no-ff), removed wt-T9 and branch T9, closed panes w4:pJ and w4:pK, pushed main
+2026-12-13 23:42 T9 follow-up merged: 404 sitemap comment corrected; test:links redirect targets limited to pages and .xml (bad .webp target verified to fail)
