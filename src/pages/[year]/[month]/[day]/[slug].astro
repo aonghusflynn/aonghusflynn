@@ -18,7 +18,8 @@ export const getStaticPaths = (async () => {
   const listed = await getListedPosts(); // newest first
   return (await getAllPosts()).map((post) => {
     // Prev/next walk the listed posts only; archived posts get no pager.
-    const i = listed.indexOf(post);
+    // Match by id: separate getCollection calls do not share entry objects.
+    const i = listed.findIndex((p) => p.id === post.id);
     const older = i >= 0 ? listed[i + 1] : undefined;
     const newer = i >= 0 ? listed[i - 1] : undefined;
     return {

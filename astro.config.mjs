@@ -1,42 +1,24 @@
 // @ts-check
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
 import { proseImageSizes, wrapTables } from "./src/lib/markdown-plugins.ts";
 
 /**
- * Paths that build as noindex and so stay out of the sitemap: archived posts
- * and category archives whose posts are all archived. Read straight from the
- * frontmatter because content collections are not available in the config.
- * Mirrors isArchived/categorySlug in src/lib/content.ts.
+ * True when the built page carries <meta name="robots" content="...noindex...">.
+ * The sitemap filter runs in astro:build:done, after HTML is written, so the
+ * page's own robots tag is the single source of truth: archived posts,
+ * categories with no listed posts and the styleguide all stay out.
  */
-function noindexPaths() {
-  const dir = new URL("./src/content/posts/", import.meta.url);
-  const field = (/** @type {string} */ fm, /** @type {string} */ key) =>
-    fm.match(new RegExp(`^${key}:\\s*(.*)$`, "m"))?.[1].replace(/\s+#.*$/, "").trim() ?? "";
-  const slug = (/** @type {string} */ name) =>
-    name.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
-      .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-  const listedCats = new Set();
-  const allCats = new Set();
-  const paths = new Set();
-  for (const file of readdirSync(dir).filter((f) => /\.mdx?$/.test(f))) {
-    const fm = readFileSync(new URL(file, dir), "utf8").split(/^---$/m)[1] ?? "";
-    const archived = JSON.parse(field(fm, "status") || '"todo"') === "archive";
-    /** @type {string[]} */
-    const cats = JSON.parse(field(fm, "categories") || "[]");
-    for (const c of cats) {
-      allCats.add(slug(c));
-      if (!archived) listedCats.add(slug(c));
-    }
-    if (archived) paths.add(JSON.parse(field(fm, "permalink")));
+function isNoindex(/** @type {string} */ pathname) {
+  try {
+    const html = readFileSync(new URL(`./dist${pathname}index.html`, import.meta.url), "utf8");
+    return /<meta name="robots" content="[^"]*noindex/.test(html);
+  } catch {
+    return false;
   }
-  for (const c of allCats) if (!listedCats.has(c)) paths.add(`/category/${c}/`);
-  return paths;
 }
-
-const excluded = noindexPaths();
 
 export default defineConfig({
   site: "https://www.aonghusflynn.com",
@@ -54,11 +36,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      // Noindex pages stay out of the sitemap: styleguide, archived posts, empty categories.
-      filter: (page) => {
-        const path = new URL(page).pathname;
-        return !path.startsWith("/styleguide/") && !excluded.has(path);
-      },
+      // Noindex pages (styleguide, archived posts, empty categories) stay out.
+      filter: (page) => !isNoindex(new URL(page).pathname),
     }),
   ],
   image: {
