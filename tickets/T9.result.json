@@ -1,0 +1,7 @@
+{
+  "ticket": "T9",
+  "status": "done",
+  "branch": "T9",
+  "checks_passed": true,
+  "notes": "Added src/pages/404.astro (PageLayout, approved copy verbatim, noindex) -> dist/404.html; not in sitemap-0.xml; passes test:links and test:seo. Canonical set explicitly to /404.html because Astro's default (/404/) does not exist and failed test:seo/test:links. Added /feed/ and /comments/feed/ -> /rss.xml (301) to src/lib/redirects.ts and regenerated public/_redirects. test:links: _redirects targets may now be a file (e.g. /rss.xml), not only an HTML page. test:remote: feeds are covered as redirect rules (status, target, slashless) and dropped from the informational list; the 404 check now also requires the noindex 404 page body. LAUNCH.md open items 1-2 updated. Ran: npm run build && npm run check && npm run test:seo && npm run test:links (all pass). test:remote was only smoke-run against local astro preview (no _redirects there, so redirect failures were expected; the 404 check passed); it still needs a run against the Cloudflare deploy. Not pushed, merged or deployed."
+}

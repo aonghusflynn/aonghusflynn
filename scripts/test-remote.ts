@@ -15,10 +15,12 @@
  *    ends, through permanent redirects only, at the same page as the slashed one.
  * 3. Every URL in the deployed sitemap and rss.xml (rewritten to the base URL)
  *    answers 200 directly; /, /rss.xml, /sitemap-index.xml and /robots.txt too.
- * 4. A path that does not exist answers 404, not a 200 (Cloudflare Pages
- *    serves index.html for every unknown path when there is no 404.html).
- * 5. Informational only (never fails): WordPress URLs outside the
- *    non-negotiables, such as /feed/, and an X-Robots-Tag: noindex header.
+ *    The rules include the WordPress feeds (/feed/, /comments/feed/ -> /rss.xml).
+ * 4. A path that does not exist answers 404 with the noindex 404 page, not a
+ *    200 (Cloudflare Pages serves index.html for every unknown path when there
+ *    is no 404.html).
+ * 5. Informational only (never fails): what /_redirects returns, and an
+ *    X-Robots-Tag: noindex header.
  * 6. Lighthouse (mobile) with the thresholds and pages of lighthouserc.json,
  *    run against the base URL instead of a local preview. Skip with --no-lighthouse.
  *
@@ -224,11 +226,14 @@ const miss = await get(missing);
 if (miss.status !== 404) {
   fail(missing, "no-404", `a path that does not exist answers ${miss.status}, expected 404` +
     (miss.status === 200 ? " (no 404.html in dist/: Cloudflare Pages then serves index.html for every unknown URL)" : ""));
+} else if (!/<meta name="robots" content="[^"]*noindex/.test(miss.body)) {
+  fail(missing, "404-not-noindex", "answers 404 but the body is not the noindex 404 page (src/pages/404.astro)");
 }
 
 // ---------------------------------------------------------------- 5. informational
 
-for (const path of ["/feed/", "/feed", "/comments/feed/", "/_redirects"]) {
+// /feed/ and /comments/feed/ are redirect rules now (checked in 1 and 2).
+for (const path of ["/_redirects"]) {
   const { hops } = await follow(path);
   notes.push(`${chainText(hops)}`);
 }

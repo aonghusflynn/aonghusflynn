@@ -13,18 +13,15 @@ accounts. Do not copy guessed values.
 
 **Open items found while preparing T8**
 
-1. **No 404 page.** `dist/` has no `404.html`. Without one, Cloudflare Pages
-   [treats the project as a single-page app][pages-404] and returns the homepage
-   with **200** for every unknown URL. That creates soft 404s, duplicate content
-   and hides broken links. `npm run test:remote` fails on this (`[no-404]`) until
-   a `src/pages/404.astro` exists. It needs copy and design, so it was not added
-   here. Give it its own ticket before cutover.
-2. **WordPress feed URLs.** `/feed/`, `/comments/feed/`, `/tag/<x>/` and
-   `/page/N/` are not in `inventory.csv` or the non-negotiables, and the new site
-   does not handle them. Feed readers subscribed to `/feed/` will break. If you
-   want `/feed/ /rss.xml 301`, add it to `src/lib/redirects.ts` and run
-   `npm run redirects`. `test:remote` prints what these URLs return as
-   information only.
+1. **404 page (done in T9).** `src/pages/404.astro` builds `dist/404.html`.
+   Without it, Cloudflare Pages [treats the project as a single-page app][pages-404]
+   and returns the homepage with **200** for every unknown URL. `npm run test:remote`
+   checks that an unknown URL answers 404 with the noindex 404 page (`[no-404]`,
+   `[404-not-noindex]`).
+2. **WordPress feed URLs.** `/feed/` and `/comments/feed/` 301 to `/rss.xml`
+   (T9, `src/lib/redirects.ts`) and are checked like every other redirect rule.
+   `/tag/<x>/` and `/page/N/` are not in `inventory.csv` or the non-negotiables,
+   and the new site does not handle them.
 3. **GitHub is behind local `main`.** When this was written, `origin/main` was at
    `e2b5262`, which is before the homepage copy (`ec60fab`) and the T7 re-review.
    Cloudflare builds from GitHub. Merge T8 and push `main` before connecting
@@ -115,8 +112,7 @@ What it checks:
 4. A made-up path must answer **404** (see item 1 under Open items).
 5. Lighthouse on mobile, with the same four pages and the same `>= 0.95`
    thresholds as `lighthouserc.json`.
-6. Information only: what `/feed/`, `/feed`, `/comments/feed/` and
-   `/_redirects` return, and whether an `X-Robots-Tag: noindex` header is present.
+6. Information only: what `/_redirects` returns, and whether an `X-Robots-Tag: noindex` header is present.
 
 **Run Lighthouse on the production `https://<project>.pages.dev` URL, not on a
 preview URL.** Cloudflare adds [`X-Robots-Tag: noindex`][preview-noindex] to
@@ -135,7 +131,7 @@ The local checks are unchanged: `npm run test:links` (models `_redirects` over
 | Slashless `/cv`, `/privacy-policy-2`, `/category/uncategorized`, …      | 301/308 hops ending at `/about/`, `/privacy/`, `/blog/` | `slashless-*`         |
 | Slashless post and page URLs (`/portfolio`, `/2019/01/13/rituals`)       | 308 → slashed URL → 200                    | `slashless-*`                 |
 | Unknown URL                                                              | 404                                        | `no-404`                      |
-| `/feed/`, `/feed`                                                        | your decision (item 2 under Open items)    | informational                 |
+| `/feed/`, `/comments/feed/` (and slashless)                              | 301 → `/rss.xml`                           | `redirect-*`, `slashless-*`   |
 
 To spot-check by hand:
 
@@ -143,7 +139,7 @@ To spot-check by hand:
 B=https://<project>.pages.dev
 curl -sI $B/cv/ | grep -iE '^(HTTP|location)'        # expect 301, location: /about/
 curl -sI $B/cv  | grep -iE '^(HTTP|location)'        # expect 301/308
-curl -sI $B/no-such-page/ | head -1                  # expect 404 (fails until 404 page exists)
+curl -sI $B/no-such-page/ | head -1                  # expect 404 (the T9 404 page)
 curl -sI $B/ | grep -iE '^(HTTP|content-type|x-robots-tag)'
 ```
 

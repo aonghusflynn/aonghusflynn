@@ -1,0 +1,22 @@
+---
+/**
+ * Served by Cloudflare Pages (dist/404.html) with a 404 status for any unknown
+ * URL. noindex keeps it out of the sitemap. Links are root-relative because the
+ * page is served at whatever path was requested. Canonical is the built file
+ * (dist/404.html); Astro's default would be /404/, which does not exist. Copy approved by Aonghus (T9).
+ */
+import PageLayout from "../layouts/PageLayout.astro";
+---
+
+<PageLayout
+  title="Page not found"
+  description="This page doesn't exist on aonghusflynn.com."
+  lede="Sorry, there's nothing at this address. It may have moved when the site was rebuilt."
+  canonical="/404.html"
+  noindex
+>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/">All posts</a></li>
+  </ul>
+</PageLayout>
