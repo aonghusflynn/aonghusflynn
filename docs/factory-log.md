@@ -79,3 +79,4 @@
 2026-12-13 23:46 Homepage placeholder flag, comments and CSS removed; build/check/test:seo/test:links pass
 2026-12-13 23:47 Favicon dark-mode contrast fixed: #151517 on #f0916b (7.79:1); light mode unchanged (6.27:1)
 2026-12-13 23:49 T5/T6 result files updated: done, checks_passed true (rerun on main: build, check, test:seo, test:links, test:lighthouse 100s); original notes kept. Main checkout was missing @lhci/cli; ran npm ci
+2026-12-13 23:54 Portfolio alt text added for 6 photos (drafted from the images, approved by Aonghus); new eagerLeadImage plugin makes a Markdown image that opens the page load eagerly (only /portfolio/ affected); build/check/test:seo/test:links/test:lighthouse pass
