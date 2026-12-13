@@ -160,11 +160,14 @@ memory.
 1. From your current DNS provider's panel, export the zone or screenshot it: every
    record for `aonghusflynn.com` and `www`, including **MX, TXT (SPF/DKIM/DMARC,
    site verifications), CAA**, the TTLs and the registrar's nameservers.
+   Also note whether **DNSSEC** is on in the registrar's panel. If it is, record
+   the DS record shown there.
 2. Also record what the public sees:
 
    ```sh
    for t in NS A AAAA CNAME MX TXT CAA; do dig +noall +answer aonghusflynn.com $t; done
    for t in A AAAA CNAME; do dig +noall +answer www.aonghusflynn.com $t; done
+   dig +noall +answer aonghusflynn.com DS        # any output = DNSSEC is on (note the TTL)
    whois aonghusflynn.com | grep -i 'name server'
    ```
 
@@ -175,6 +178,13 @@ memory.
    apex today.
 4. If DNS is not on Cloudflare, lower the TTL of the apex and `www` records to 300s
    at least one old TTL before cutover.
+5. **CAA.** If step 2 found CAA records, they must allow the certificate
+   authorities Cloudflare uses for Pages custom domains. Otherwise the
+   certificate stays *pending* in 3.3. Check the current list in
+   [Cloudflare's CAA documentation][caa] (at the time of writing:
+   `letsencrypt.org`, `pki.goog` and `ssl.com`). Add any missing `issue` records
+   before cutover, keeping the existing ones. If there are no CAA records,
+   nothing needs doing.
 
 ### 3.2 Put the zone on Cloudflare (only if it is not already there)
 
@@ -182,29 +192,45 @@ Pages can attach `www` with a plain CNAME from any DNS provider, but
 [an apex custom domain needs the zone on Cloudflare][custom-domains]. Do this as
 its own step, days before the cutover, so that nothing changes for visitors:
 
-1. Cloudflare dashboard → **Add a domain** → `aonghusflynn.com` → Free plan.
-2. Compare the imported records with your record from 3.1, line by line,
+1. **DNSSEC first.** If 3.1 found a DS record, turn DNSSEC **off** at the
+   registrar (which removes the DS record). Then wait until
+   `dig +noall +answer aonghusflynn.com DS` returns nothing and the recorded DS
+   TTL has passed. If you change nameservers while the old DS record is still
+   published, resolvers that validate DNSSEC cannot resolve the domain at all
+   (web and email) until it expires. If there is no DS record, skip this step.
+2. Cloudflare dashboard → **Add a domain** → `aonghusflynn.com` → Free plan.
+3. Compare the imported records with your record from 3.1, line by line,
    especially MX and TXT. Add anything missing. Set the apex and `www` records
    that point at the WordPress host to **DNS only** (grey cloud), so WordPress is
    served exactly as before.
-3. At the registrar, change the nameservers to the two Cloudflare gives you.
+4. At the registrar, change the nameservers to the two Cloudflare gives you.
    Wait until Cloudflare shows the zone as **Active**.
-4. Check that WordPress and email still work. You now have a working baseline on
+5. Check that WordPress and email still work. You now have a working baseline on
    Cloudflare DNS.
+6. If DNSSEC was on before: in Cloudflare, go to **DNS → Settings → DNSSEC → Enable**,
+   then add the DS record Cloudflare shows at the registrar. Wait for the
+   dashboard to show DNSSEC as active.
 
 ### 3.3 Cutover
 
-1. **www:** Pages project → **Custom domains** → **Set up a custom domain** →
-   `www.aonghusflynn.com`. If a `www` record already exists, Cloudflare asks to
-   replace it (or you delete it first). It becomes a proxied CNAME to
-   `<project>.pages.dev`. Wait until the domain shows **Active** (certificate issued).
-2. **Apex:** add `aonghusflynn.com` as a second custom domain in the same way, so
-   the apex has a proxied record and a certificate.
-3. **Apex → www redirect** (canonical is `https://www.aonghusflynn.com`;
-   `_redirects` cannot match on hostname): **Rules → Redirect Rules → Create**
+1. **Apex → www redirect first.** The canonical is `https://www.aonghusflynn.com`,
+   and `_redirects` cannot match on hostname. Go to **Rules → Redirect Rules → Create**:
    - When: Hostname equals `aonghusflynn.com`
    - Then: Dynamic, expression `concat("https://www.aonghusflynn.com", http.request.uri.path)`,
      status **301**, **Preserve query string** on.
+
+   With this rule in place before the apex is attached to Pages, the apex never
+   serves a duplicate copy of the site. The rule only acts on proxied (orange
+   cloud) traffic, so it does nothing while the apex record is still DNS only
+   (as set up in 3.2). If the apex is already proxied, the apex redirects to
+   `www`, which is still WordPress, as soon as you save the rule.
+2. **www:** Pages project → **Custom domains** → **Set up a custom domain** →
+   `www.aonghusflynn.com`. If a `www` record already exists, Cloudflare asks to
+   replace it (or you delete it first). It becomes a proxied CNAME to
+   `<project>.pages.dev`. Wait until the domain shows **Active** (certificate issued).
+3. **Apex:** add `aonghusflynn.com` as a second custom domain in the same way, so
+   the apex has a proxied record and a certificate. From this point the rule in
+   step 1 redirects it to `www`.
 4. **SSL/TLS → Edge Certificates → Always Use HTTPS**: on.
 5. Verify:
 
@@ -229,20 +255,31 @@ and push.
 
 **Back to WordPress (DNS):** use only the values you recorded in 3.1.
 
-1. Pages project → **Custom domains**: remove `www.aonghusflynn.com` and
-   `aonghusflynn.com`.
-2. **DNS → Records**: recreate the apex and `www` records exactly as recorded in 3.1
-   (type, value, TTL), as **DNS only** (grey cloud), and delete any leftover
-   CNAME to `<project>.pages.dev`.
-3. Disable the apex → www Redirect Rule (3.3 step 3), so the apex behaves as it did
+1. **DNS → Records**: edit the apex and `www` records back to exactly what you
+   recorded in 3.1 (type, value, TTL), as **DNS only** (grey cloud). This
+   replaces the CNAMEs to `<project>.pages.dev`. Do this first, so traffic goes to
+   WordPress straight away.
+2. Disable the apex → www Redirect Rule (3.3 step 1), so the apex behaves as it did
    on WordPress.
+3. Only then go to Pages project → **Custom domains** and remove `www.aonghusflynn.com`
+   and `aonghusflynn.com`. If you removed them first, `www` would briefly be a
+   proxied CNAME to a project that no longer serves that hostname. Afterwards,
+   check in **DNS → Records** that the records you restored in step 1 are still
+   there and unchanged.
 4. **Caching → Purge Everything.**
 5. Check with `dig` and `curl -sI` that the answers match your 3.1 record.
 6. Moving the nameservers back to the old provider is only needed if Cloudflare
-   DNS itself is the problem. Restore the recorded nameservers at the
-   registrar; this can take up to 24–48 h to propagate.
+   DNS itself is the problem. **DNSSEC first:** if you enabled DNSSEC on
+   Cloudflare (3.2 step 6), remove the DS record at the registrar and disable
+   DNSSEC in Cloudflare. Wait until `dig +noall +answer aonghusflynn.com DS`
+   returns nothing and the DS TTL has passed. Otherwise validating resolvers
+   cannot resolve the domain after the switch. Then restore the recorded
+   nameservers at the registrar; this can take up to 24–48 h to propagate. Turn
+   DNSSEC back on with the old provider afterwards if you want it, using the
+   DS record that provider gives you, not the one recorded in 3.1.
 
 [pages-404]: https://developers.cloudflare.com/pages/configuration/serving-pages/#not-found-behavior
 [direct-upload]: https://developers.cloudflare.com/pages/get-started/direct-upload/
 [preview-noindex]: https://developers.cloudflare.com/pages/configuration/preview-deployments/
 [custom-domains]: https://developers.cloudflare.com/pages/configuration/custom-domains/
+[caa]: https://developers.cloudflare.com/ssl/edge-certificates/caa-records/
