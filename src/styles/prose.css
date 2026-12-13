@@ -11,7 +11,7 @@
 .prose :is(h2, h3, h4, h5, h6) {
   margin-block-start: var(--space-xl);
 }
-.prose :is(h2, h3, h4, h5, h6) + * {
+.prose :is(h2, h3, h4, h5, h6) + :not(h2, h3, h4, h5, h6) {
   margin-block-start: var(--space-s);
 }
 .prose :is(h2, h3) {
@@ -91,6 +91,10 @@
   color: var(--color-text-muted);
 }
 
+.prose .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
 .prose table {
   width: 100%;
   border-collapse: collapse;
@@ -103,10 +107,10 @@
   border-bottom: var(--border-width) solid var(--color-border);
   text-align: start;
   vertical-align: top;
-  overflow-wrap: anywhere;
 }
 .prose th {
   font-weight: var(--weight-bold);
+  vertical-align: bottom;
   border-bottom-width: 2px;
 }
 

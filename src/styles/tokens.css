@@ -41,7 +41,8 @@
   --space-3xl: 6rem;
 
   /* Layout */
-  --measure: 68ch;
+  /* ~68ch of body text at 20px; rem keeps image `sizes` exact (src/lib/image-sizes.ts) */
+  --measure: 47rem;
   --wrap: 72rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --radius: 4px;
