@@ -1,7 +1,7 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "npx astro preview --port 4322",
+      "startServerCommand": "npx astro preview --port 4322 --ignore-lock",
       "startServerReadyPattern": "localhost:4322",
       "startServerReadyTimeout": 30000,
       "url": [

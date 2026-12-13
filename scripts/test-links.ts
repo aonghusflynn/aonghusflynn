@@ -95,7 +95,11 @@ function ids(file: string): Set<string> {
   let s = idCache.get(file);
   if (!s) {
     const html = readFileSync(file, "utf8");
-    s = new Set([...html.matchAll(/\s(?:id|name)="([^"]+)"/g)].map((m) => m[1]));
+    // Fragment targets: any id, plus the legacy <a name>. Not <meta name> etc.
+    s = new Set([
+      ...[...html.matchAll(/\sid=(["'])(.*?)\1/g)].map((m) => m[2]),
+      ...[...html.matchAll(/<a\b[^>]*\sname=(["'])(.*?)\1/gi)].map((m) => m[2]),
+    ]);
     idCache.set(file, s);
   }
   return s;
@@ -122,9 +126,10 @@ for (const file of htmlFiles(dist).sort()) {
   pages++;
 
   const refs: string[] = [];
-  for (const m of html.matchAll(/\s(?:href|src|poster)="([^"]*)"/g)) refs.push(m[1]);
-  for (const m of html.matchAll(/\s(?:srcset|imagesrcset)="([^"]*)"/g)) {
-    for (const part of m[1].split(",")) {
+  // Double- or single-quoted attribute values.
+  for (const m of html.matchAll(/\s(?:href|src|poster)=(["'])(.*?)\1/gs)) refs.push(m[2]);
+  for (const m of html.matchAll(/\s(?:srcset|imagesrcset)=(["'])(.*?)\1/gs)) {
+    for (const part of m[2].split(",")) {
       const url = part.trim().split(/\s+/)[0];
       if (url) refs.push(url);
     }
@@ -186,7 +191,28 @@ for (const f of sitemapFiles) {
   checkListed(f, [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
 }
 const rss = readFileSync(join(dist, "rss.xml"), "utf8");
-checkListed("rss.xml", [...rss.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>/g)].map((m) => m[1]));
+checkListed("rss.xml", [...rss.matchAll(/<link>([^<]+)<\/link>/g)].map((m) => m[1])); // channel + items
+
+// ---------------------------------------------------------------- 2b. CSS url() references
+
+function cssFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = join(dir, e.name);
+    return e.isDirectory() ? cssFiles(p) : e.name.endsWith(".css") ? [p] : [];
+  });
+}
+for (const file of cssFiles(dist)) {
+  const where = "/" + relative(dist, file).split(sep).join("/");
+  for (const m of readFileSync(file, "utf8").matchAll(/url\(\s*(["']?)([^"')]+)\1\s*\)/g)) {
+    const raw = m[2].trim();
+    if (/^(data:|#)/i.test(raw)) continue;
+    const url = new URL(raw, ORIGIN + where);
+    if (url.origin !== ORIGIN) continue;
+    links++;
+    const r = resolve(url.pathname);
+    if (r.kind !== "asset" && r.kind !== "page") fail(where, "broken-css-url", `${raw} resolves to ${r.kind}`);
+  }
+}
 
 // ---------------------------------------------------------------- 3. _redirects targets
 

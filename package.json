@@ -16,7 +16,7 @@
     "astro": "astro",
     "import:content": "python3 scripts/import_content.py",
     "test:links": "node scripts/test-links.ts",
-    "test:lighthouse": "lhci autorun; s=$?; astro preview stop >/dev/null 2>&1; exit $s"
+    "test:lighthouse": "node scripts/lighthouse-preflight.ts && lhci autorun"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
