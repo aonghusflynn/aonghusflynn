@@ -42,3 +42,26 @@ export const proseImageSizes: HastPlugin = {
     },
   },
 };
+
+/**
+ * An image that opens the page (alone in the first block of the Markdown body)
+ * is above the fold, so it loads eagerly with high priority; Astro passes both
+ * attributes through. Every other Markdown image keeps loading="lazy".
+ */
+export const eagerLeadImage: HastPlugin = {
+  name: "eager-lead-image",
+  element: {
+    filter: ["img"],
+    visit(node, ctx) {
+      const p = ctx.parent(node);
+      if (p.type !== "element" || p.tagName !== "p") return;
+      if (p.children.filter((c) => c.type === "element").length !== 1) return;
+      const root = ctx.parent(p);
+      if (root.type !== "root") return;
+      const first = root.children.findIndex((c) => c.type === "element");
+      if (ctx.indexOf(p) !== first) return;
+      ctx.setProperty(node, "loading", "eager");
+      ctx.setProperty(node, "fetchpriority", "high");
+    },
+  },
+};

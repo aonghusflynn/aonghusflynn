@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
-import { proseImageSizes, wrapTables } from "./src/lib/markdown-plugins.ts";
+import { eagerLeadImage, proseImageSizes, wrapTables } from "./src/lib/markdown-plugins.ts";
 import { REDIRECTS } from "./src/lib/redirects.ts";
 
 /**
@@ -43,7 +43,7 @@ export default defineConfig({
     layout: "constrained",
   },
   markdown: {
-    processor: satteri({ hastPlugins: [wrapTables, proseImageSizes] }),
+    processor: satteri({ hastPlugins: [wrapTables, proseImageSizes, eagerLeadImage] }),
     shikiConfig: {
       themes: { light: "github-light-high-contrast", dark: "github-dark-high-contrast" },
     },
