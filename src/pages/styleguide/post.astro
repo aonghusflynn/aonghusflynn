@@ -1,0 +1,30 @@
+---
+import PostLayout from "../../layouts/PostLayout.astro";
+import { Content as Sample } from "../../styleguide/sample.md";
+import photo from "../../assets/styleguide/sample-photo.jpg";
+---
+
+<PostLayout
+  title="Sample post title that runs to two lines on most screens"
+  description="Demo of the post layout with sample content. Internal reference, not indexed."
+  pubDate={new Date("2021-11-08T14:26:26Z")}
+  updatedDate={new Date("2021-11-15T17:15:23Z")}
+  readingTime={4}
+  categories={[
+    { name: "Web Development", href: "/category/web-development/" },
+    { name: "SEO", href: "/category/seo/" },
+  ]}
+  heroImage={{
+    src: photo,
+    alt: "A bottle on a wall in the foreground, with a church spire out of focus against a blue sky behind it",
+  }}
+  prev={{ href: "/styleguide/page/", title: "Sample previous post" }}
+  next={{ href: "/styleguide/", title: "Sample next post with a longer title" }}
+  noindex
+>
+  <p>
+    This is the post layout with sample content. The paragraph above the first heading acts as
+    the introduction.
+  </p>
+  <Sample />
+</PostLayout>

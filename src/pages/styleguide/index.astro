@@ -1,0 +1,164 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { Content as Sample } from "../../styleguide/sample.md";
+import photo from "../../assets/styleguide/sample-photo.jpg";
+import "../../styles/prose.css";
+
+const colours = [
+  ["--color-bg", "Background"],
+  ["--color-surface", "Surface"],
+  ["--color-text", "Text"],
+  ["--color-text-muted", "Muted text"],
+  ["--color-border", "Border"],
+  ["--color-accent", "Accent"],
+  ["--color-accent-strong", "Accent, strong"],
+  ["--color-accent-soft", "Accent, soft"],
+];
+const steps = ["4", "3", "2", "1", "0", "-1", "-2"];
+const spaces = ["3xs", "2xs", "xs", "s", "m", "l", "xl", "2xl", "3xl"];
+---
+
+<BaseLayout
+  title="Styleguide"
+  description="Design tokens, typography and content elements for aonghusflynn.com. Internal reference, not indexed."
+  noindex
+>
+  <div class="wrap sg">
+    <header class="measure">
+      <h1>Styleguide</h1>
+      <p class="meta sg__intro">
+        Internal reference (noindex). Switch the OS colour scheme to check dark mode.
+        Layout demos: <a href="/styleguide/post/">post</a>, <a href="/styleguide/page/">page</a>.
+      </p>
+    </header>
+
+    <section class="measure sg__section" aria-labelledby="sg-colour">
+      <h2 id="sg-colour">Colour</h2>
+      <ul class="sg__swatches" role="list">
+        {
+          colours.map(([token, label]) => (
+            <li>
+              <span class="sg__swatch" style={`background: var(${token})`} />
+              <span>{label}</span>
+              <code class="meta">{token}</code>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="measure sg__section" aria-labelledby="sg-type">
+      <h2 id="sg-type">Type scale</h2>
+      <ul class="sg__steps" role="list">
+        {
+          steps.map((s) => (
+            <li>
+              <code class="meta">--step-{s}</code>
+              <span style={`font-size: var(--step-${s}); line-height: 1.2`}>SEO, CRO and web production</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="sg__fonts meta">
+        Body and headings: system serif (Iowan Old Style, Charter, Georgia). UI and meta: system sans.
+        Code: system monospace. No web fonts are loaded.
+      </p>
+    </section>
+
+    <section class="measure sg__section" aria-labelledby="sg-space">
+      <h2 id="sg-space">Spacing</h2>
+      <ul class="sg__spaces" role="list">
+        {
+          spaces.map((s) => (
+            <li>
+              <code class="meta">--space-{s}</code>
+              <span class="sg__bar" style={`width: var(--space-${s})`} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="sg__section" aria-labelledby="sg-prose">
+      <div class="measure">
+        <h2 id="sg-prose">Content elements</h2>
+        <p class="meta">Rendered from Markdown through the same pipeline as posts.</p>
+      </div>
+      <div class="prose sg__prose">
+        <Sample />
+        <h3>Figure with caption</h3>
+        <figure>
+          <Image
+            src={photo}
+            alt="A bottle on a wall in the foreground, with a church spire out of focus against a blue sky behind it"
+            widths={[480, 720, 1080]}
+            sizes="(min-width: 48rem) 68ch, 100vw"
+          />
+          <figcaption>Figures use the Astro Image component with a caption below.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .sg {
+    padding-block-start: var(--space-2xl);
+  }
+  .sg__intro {
+    margin-block-start: var(--space-s);
+  }
+  .sg__section {
+    margin-block-start: var(--space-2xl);
+  }
+  .sg__section h2 {
+    margin-block-end: var(--space-m);
+  }
+  .sg__prose {
+    margin-block-start: var(--space-l);
+  }
+  .sg__swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--space-m);
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+  }
+  .sg__swatches li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+  }
+  .sg__swatch {
+    display: block;
+    height: 3.5rem;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .sg__steps,
+  .sg__spaces {
+    display: grid;
+    gap: var(--space-s);
+    padding: 0;
+    list-style: none;
+  }
+  .sg__steps li,
+  .sg__spaces li {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    align-items: center;
+    gap: var(--space-s);
+  }
+  .sg__fonts {
+    margin-block-start: var(--space-m);
+  }
+  .sg__bar {
+    display: block;
+    height: 0.75rem;
+    background: var(--color-accent);
+    border-radius: 2px;
+  }
+</style>

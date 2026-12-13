@@ -1,0 +1,124 @@
+/*
+ * Long-form content (Markdown output). Wrap rendered content in .prose.
+ */
+.prose {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+.prose > * + * {
+  margin-block-start: var(--space-m);
+}
+.prose :is(h2, h3, h4, h5, h6) {
+  margin-block-start: var(--space-xl);
+}
+.prose :is(h2, h3, h4, h5, h6) + * {
+  margin-block-start: var(--space-s);
+}
+.prose :is(h2, h3) {
+  scroll-margin-top: var(--space-l);
+}
+
+.prose :is(ul, ol) {
+  padding-inline-start: 1.4em;
+}
+.prose li + li,
+.prose li > :is(ul, ol) {
+  margin-block-start: var(--space-2xs);
+}
+.prose li::marker {
+  color: var(--color-text-muted);
+}
+
+.prose blockquote {
+  padding-inline-start: var(--space-m);
+  border-inline-start: 3px solid var(--color-accent);
+  font-style: italic;
+}
+.prose blockquote > * + * {
+  margin-block-start: var(--space-s);
+}
+.prose blockquote cite,
+.prose blockquote footer {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  font-style: normal;
+  color: var(--color-text-muted);
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.3em;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+.prose pre {
+  padding: var(--space-s) var(--space-m);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  line-height: 1.55;
+  tab-size: 2;
+}
+.prose pre code {
+  font-size: inherit;
+}
+.prose pre:focus-visible {
+  outline-offset: 0;
+}
+
+/* Shiki dual theme: light by default, dark via colour scheme */
+@media (prefers-color-scheme: dark) {
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+  }
+}
+
+.prose img {
+  border-radius: var(--radius);
+}
+.prose figure {
+  margin-block: var(--space-l);
+}
+.prose figcaption {
+  margin-block-start: var(--space-2xs);
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+.prose :is(th, td) {
+  padding: var(--space-2xs) var(--space-s);
+  border-bottom: var(--border-width) solid var(--color-border);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.prose th {
+  font-weight: var(--weight-bold);
+  border-bottom-width: 2px;
+}
+
+.prose hr {
+  margin-block: var(--space-xl);
+}
+.prose dt {
+  font-weight: var(--weight-bold);
+}
+.prose dd {
+  margin-inline-start: var(--space-m);
+}
+.prose dd + dt {
+  margin-block-start: var(--space-s);
+}

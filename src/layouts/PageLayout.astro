@@ -1,0 +1,41 @@
+---
+/** Static pages (About, Portfolio, Privacy): title, optional lede, prose body. */
+import BaseLayout, { type Props as BaseProps } from "./BaseLayout.astro";
+import "../styles/prose.css";
+
+export interface Props extends BaseProps {
+  /** Visible H1; defaults to the SEO title. */
+  heading?: string;
+  /** Optional intro paragraph under the heading. */
+  lede?: string;
+}
+
+const { heading, lede, ...seo } = Astro.props;
+---
+
+<BaseLayout {...seo}>
+  <article class="wrap page">
+    <header class="measure page__header">
+      <h1>{heading ?? seo.title}</h1>
+      {lede && <p class="page__lede">{lede}</p>}
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block-start: var(--space-2xl);
+  }
+  .page__header {
+    margin-block-end: var(--space-xl);
+  }
+  .page__lede {
+    margin-block-start: var(--space-s);
+    font-size: var(--step-1);
+    line-height: var(--leading-snug);
+    color: var(--color-text-muted);
+  }
+</style>
