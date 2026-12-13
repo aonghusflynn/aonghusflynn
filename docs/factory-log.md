@@ -52,3 +52,4 @@
 - 2026-12-13 19:52 review-t7: blocked on Antigravity file-access prompt for wt-T7/.git (Herdr reported idle); left for Aonghus
 - 2026-12-13 19:58 review-t7 (Antigravity, Gemini 4 Neon): BLOCK (8ce2621) on homepage placeholder copy only; all engineering checks pass. Not merged; reported to Aonghus.
 - 2026-12-13 20:00 Aonghus: merge T7 review into main; foreman merged T7 (--no-ff), removed wt-T7 and branch T7, closed pane w4:pE. T7 status blocked on homepage copy; T8 waiting.
+- 2026-12-13 20:02 Aonghus: push everything; foreman pushed main to origin (fast-forward b817b14..cc3d192). Local T1-T3 branches and origin/T5 had already been deleted by someone else.
