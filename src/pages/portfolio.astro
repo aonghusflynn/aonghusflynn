@@ -1,0 +1,12 @@
+---
+import { render } from "astro:content";
+import PageLayout from "../layouts/PageLayout.astro";
+import { describe, getPage } from "../lib/content";
+
+const page = await getPage("portfolio");
+const { Content } = await render(page);
+---
+
+<PageLayout title={page.data.title} description={describe(page)} noindex={page.data.status === "archive"}>
+  <Content />
+</PageLayout>

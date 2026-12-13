@@ -1,0 +1,58 @@
+---
+import type { Post } from "../lib/content";
+import { formatDate } from "../lib/format";
+
+interface Props {
+  posts: Post[];
+  /** Heading level for post titles, so the outline stays correct on each page. */
+  headingLevel?: 2 | 3;
+}
+
+const { posts, headingLevel = 2 } = Astro.props;
+const Heading = `h${headingLevel}` as "h2" | "h3";
+---
+
+<ol class="post-list" role="list">
+  {
+    posts.map((post) => (
+      <li class="post-list__item">
+        <Heading class="post-list__title">
+          <a href={post.data.permalink}>{post.data.title}</a>
+        </Heading>
+        <p class="meta">
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+          {post.data.categories.length > 0 && (
+            <>
+              <span aria-hidden="true"> · </span>
+              <span>{post.data.categories.join(", ")}</span>
+            </>
+          )}
+        </p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .post-list {
+    display: grid;
+    gap: var(--space-l);
+    padding: 0;
+    list-style: none;
+  }
+  .post-list__title {
+    font-size: var(--step-1);
+    line-height: var(--leading-snug);
+  }
+  .post-list__title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .post-list__title a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+  .post-list__item .meta {
+    margin-block-start: var(--space-3xs);
+  }
+</style>

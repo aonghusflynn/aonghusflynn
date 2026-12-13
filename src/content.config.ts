@@ -1,4 +1,4 @@
-import { defineCollection } from "astro:content";
+import { defineCollection, type SchemaContext } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
@@ -6,7 +6,7 @@ import { z } from "astro/zod";
 export const contentStatus = z.enum(["todo", "keep", "refresh", "merge", "archive"]);
 
 /** Frontmatter as produced by scripts/export_wp.py and scripts/import_content.py. */
-const schema = ({ image }: { image: () => z.ZodType }) =>
+const schema = ({ image }: SchemaContext) =>
   z.object({
     title: z.string().min(1),
     slug: z.string().min(1),
