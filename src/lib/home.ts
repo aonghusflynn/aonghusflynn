@@ -4,11 +4,11 @@
  * and `description` and set `placeholder` to false to remove the dashed box.
  */
 export const HOME = {
-  placeholder: true,
+  placeholder: false,
   intro: [
-    "[Who: one sentence on who Aonghus is.]",
-    "[What: one sentence on the work: web production, SEO, CRO, AI.]",
-    "[Now: one line on current focus.]",
+    "I am Aonghus Flynn, I have worked on the web for over 20 years.",
+    "My thoughts on Web, Digital Marketing, AI and web technologies.",
+    "How to run a website in the age of AI.",
   ],
-  description: "[PLACEHOLDER] Homepage meta description, to be written with the intro.",
+  description: "Aonghus Flynn, based in Dublin, Ireland. 20 years experience in building technology and the web.",
 } as const;
