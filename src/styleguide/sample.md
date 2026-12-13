@@ -59,6 +59,13 @@ Markdown images go through `astro:assets`: width and height are set, the format 
 | Best practices | 95 | No third-party scripts |
 | SEO | 95 | Unique title and description per page |
 
+A wide table scrolls sideways inside its own container on small screens rather than breaking words.
+
+| Page | Performance | Accessibility | Best practices | SEO | Largest Contentful Paint | Cumulative Layout Shift |
+|---|---:|---:|---:|---:|---:|---:|
+| Home | 100 | 100 | 100 | 100 | 0.9s | 0 |
+| Post | 99 | 100 | 100 | 100 | 1.2s | 0.01 |
+
 ---
 
 A closing paragraph after a horizontal rule.

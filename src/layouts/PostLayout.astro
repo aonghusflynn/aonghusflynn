@@ -7,6 +7,7 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import BaseLayout from "./BaseLayout.astro";
 import { formatDate } from "../lib/format";
+import { HERO_SIZES } from "../lib/image-sizes";
 import "../styles/prose.css";
 
 interface Link {
@@ -94,8 +95,8 @@ const showUpdated =
           class="post__hero"
           src={heroImage.src}
           alt={heroImage.alt}
-          widths={[720, 1080, 1440]}
-          sizes="(min-width: 72rem) 68rem, 100vw"
+          widths={[480, 720, 960, 1280, 1824]}
+          sizes={HERO_SIZES}
           loading="eager"
           fetchpriority="high"
         />

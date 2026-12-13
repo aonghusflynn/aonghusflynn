@@ -1,7 +1,9 @@
-// Axe + screenshots for the styleguide pages (T3). Deps are not in package.json;
-// run from a scratch dir with: npm i playwright-core @axe-core/playwright
-// then: node scripts/styleguide-qa.mjs http://localhost:4321 docs/screens
-// (needs `npm run build && npx astro preview` running, and Google Chrome installed).
+// Axe + screenshots for the styleguide pages (T3). Its deps are not in package.json,
+// and ESM resolves packages next to the script, so run a copy from a scratch dir:
+//   mkdir -p /tmp/sg-qa && cp scripts/styleguide-qa.mjs /tmp/sg-qa/ && cd /tmp/sg-qa
+//   npm init -y && npm i playwright-core @axe-core/playwright
+//   node styleguide-qa.mjs http://localhost:4321 <repo>/docs/screens
+// Needs `npm run build && npx astro preview` running and Google Chrome installed.
 import { chromium } from "playwright-core";
 import { AxeBuilder } from "@axe-core/playwright";
 const [base, outDir] = process.argv.slice(2);
