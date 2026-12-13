@@ -17,6 +17,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { oldUrls as loadOldUrls } from "./old-urls.ts";
 
 const ORIGIN = "https://www.aonghusflynn.com";
 const root = new URL("../", import.meta.url);
@@ -225,42 +226,10 @@ for (const [from, { to, status }] of redirects) {
 
 // ---------------------------------------------------------------- 4. old WordPress URLs
 
-function parseCsv(text: string): Record<string, string>[] {
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let cell = "";
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') (cell += '"'), i++;
-      else if (c === '"') quoted = false;
-      else cell += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") row.push(cell), (cell = "");
-    else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(cell), rows.push(row), (row = []), (cell = "");
-    } else cell += c;
-  }
-  if (cell || row.length) row.push(cell), rows.push(row);
-  const [head, ...body] = rows.filter((r) => r.some((c) => c.trim()));
-  return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
-}
-
-const oldUrls = new Map<string, string>(); // path -> where it came from
-for (const row of parseCsv(readFileSync(new URL("content-export/inventory.csv", root), "utf8"))) {
-  oldUrls.set(new URL(row.url).pathname, "inventory.csv");
-}
-const catsFile = new URL("content-export/raw/categories.json", root);
-if (existsSync(catsFile)) {
-  for (const c of JSON.parse(readFileSync(catsFile, "utf8")) as { link?: string }[]) {
-    if (c.link) oldUrls.set(new URL(c.link).pathname, "raw/categories.json");
-  }
-}
+const oldUrls = loadOldUrls(); // path -> where it came from
 
 const oldReport: string[] = [];
-for (const [path, source] of [...oldUrls].sort(([a], [b]) => a.localeCompare(b))) {
+for (const [path, source] of oldUrls) {
   const r = resolve(path);
   const where = `old URL ${path} (${source})`;
   if (r.kind === "page") oldReport.push(`200  ${path}`);
