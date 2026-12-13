@@ -1,0 +1,34 @@
+# Factory log
+
+- 2026-12-13 18:29 foreman: started; T1 ready, worktree ../wt-T1 (branch T1), builder build-t1 in pane w4:p3
+- 2026-12-13 18:31 build-t1: done (Astro 7.5.1 scaffold, result file tickets/T1.result.json)
+- 2026-12-13 18:31 foreman: npm run build && npm run check pass in wt-T1 (0 errors/warnings)
+- 2026-12-13 18:31 review-t1: APPROVE
+- 2026-12-13 18:31 foreman: merged T1 into main (--no-ff), removed wt-T1, closed panes w4:p3 and w4:p4
+- 2026-12-13 18:34 foreman: T2 ready, worktree ../wt-T2, builder build-t2 in pane w4:p5
+- 2026-12-13 18:34 foreman: T3 ready, worktree ../wt-T3, builder build-t3 in pane w4:p6
+- 2026-12-13 18:36 build-t2: done (result tickets/T2.result.json)
+- 2026-12-13 18:36 foreman: build && check pass in wt-T2
+- 2026-12-13 18:36 foreman: review-t2 started in pane w4:p7
+- 2026-12-13 18:37 review-t2: APPROVE (prose diffed against content-export; only path rewrites and Portfolio plugin markup removed)
+- 2026-12-13 18:37 foreman: merged T2 into main (--no-ff), removed wt-T2, closed panes w4:p5 and w4:p7
+- 2026-12-13 18:39 build-t3: done (result tickets/T3.result.json, 12 screenshots in docs/screens/)
+- 2026-12-13 18:39 foreman: build && check pass in wt-T3; no merge conflicts with main
+- 2026-12-13 18:39 foreman: review-t3 started in pane w4:p8
+- 2026-12-13 18:40 review-t3: APPROVE with 3 nits (image sizes, stacked-heading spacing, axe deps not in package.json)
+- 2026-12-13 18:40 foreman: sent build-t3 fixes: mobile table mid-word breaks, nits 1-2; nit 3 deferred to T6
+- 2026-12-13 18:46 build-t3: fixes committed (25c6bfd); foreman reran build && check (pass); screenshots sent to Aonghus for design approval
+- 2026-12-13 18:49 Aonghus: approved T3 design
+- 2026-12-13 18:49 foreman: merged T3 into main (--no-ff), build && check pass on main, removed wt-T3, closed panes w4:p6 and w4:p8
+- 2026-12-13 18:50 foreman: found wt-T4 (branch T4) with uncommitted work from an unknown session, based on pre-fix T3; Aonghus chose to keep it
+- 2026-12-13 18:50 foreman: committed T4 WIP as is (09bdd9f), merged main into T4 cleanly (fcfc2e3); build && check pass
+- 2026-12-13 18:50 foreman: builder build-t4 started in pane w4:p9 to finish T4
+- 2026-12-13 18:53 build-t4: done (97d8333, result tickets/T4.result.json)
+- 2026-12-13 18:53 foreman: build && check pass in wt-T4; no merge conflicts with main
+- 2026-12-13 18:53 foreman: review-t4 started in pane w4:pA
+- 2026-12-13 18:55 review-t4: APPROVE, 4 non-blocking notes (sitemap noindex check fragile, placeholder home description, About needs rewrite, no-slash URLs 404 in preview)
+- 2026-12-13 19:02 foreman: found actions not taken by this foreman: main merged T3 pre-approval at 18:42 (45dd3d8) and pushed to origin/main at 18:43; T4 merged into main at 18:54 (3acaef8); T5 branch/worktree created 18:54, committed 18:57, merged 18:59 (f3950df). No T6 branch, worktree or agent exists. Paused; reported to Aonghus.
+- 2026-12-13 19:04 Aonghus: review T5 before T6
+- 2026-12-13 19:04 foreman: build, check and test:seo pass in wt-T5 (26 pages); review-t5 started in pane w4:pB on 3acaef8...T5; closed review-t4 pane w4:pA
+- 2026-12-13 19:06 review-t5: REQUIRED FIXES (5 in scripts/check-seo.ts: placeholder copy passes, canonical self-match, robots Disallow, sitemap completeness, _redirects staleness) + 2 should-fix; output itself correct. Reported to Aonghus.
+- 2026-12-13 19:17 foreman: Aonghus asked to start T6. Before starting, found more outside actions: T5 review fixes committed 19:09 (5bcb608), merged into main 19:10 (e727fb6), main and T5 branch pushed to origin 19:12; T5 marked blocked on homepage copy; wt-T4/wt-T5 worktrees and local T4/T5 branches removed. T6 not started; reported to Aonghus.
