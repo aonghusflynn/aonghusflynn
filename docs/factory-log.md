@@ -76,3 +76,4 @@
 2026-12-13 23:42 T9 follow-up merged: 404 sitemap comment corrected; test:links redirect targets limited to pages and .xml (bad .webp target verified to fail)
 2026-12-13 23:44 Feed stubs fixed: file targets (/rss.xml) no longer get Astro meta-refresh stubs; _redirects unchanged; build/check/test:seo/test:links pass
 2026-12-13 23:45 README updated: all npm scripts listed (redirects, import:content, each test), done checklist includes test:links
+2026-12-13 23:46 Homepage placeholder flag, comments and CSS removed; build/check/test:seo/test:links pass
