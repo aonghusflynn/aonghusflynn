@@ -3,11 +3,12 @@
  * Blog post: title, date, reading time, categories, optional hero, body, prev/next.
  * T4 supplies the props from the posts collection.
  */
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import BaseLayout from "./BaseLayout.astro";
 import { formatDate } from "../lib/format";
 import { HERO_SIZES } from "../lib/image-sizes";
+import { blogPosting } from "../lib/schema";
 import "../styles/prose.css";
 
 interface Link {
@@ -44,6 +45,14 @@ const {
   noindex,
 } = Astro.props;
 
+// Share image: a 1200px JPEG rather than the original upload (some are 1 MB PNGs).
+const ogImage = heroImage
+  ? await getImage({ src: heroImage.src, width: Math.min(1200, heroImage.src.width), format: "jpg" })
+  : undefined;
+const site = Astro.site ?? new URL("https://www.aonghusflynn.com");
+const pageURL = new URL(canonical ?? Astro.url.pathname, site).href;
+const ogImageURL = ogImage ? new URL(ogImage.src, site).href : undefined;
+
 const showUpdated =
   updatedDate && formatDate(updatedDate) !== formatDate(pubDate);
 ---
@@ -56,7 +65,15 @@ const showUpdated =
   type="article"
   publishedTime={pubDate}
   modifiedTime={updatedDate}
-  image={heroImage ? { src: heroImage.src.src, alt: heroImage.alt } : undefined}
+  image={ogImage && heroImage
+    ? {
+        src: ogImage.src,
+        alt: heroImage.alt,
+        width: Number(ogImage.attributes.width),
+        height: Number(ogImage.attributes.height),
+      }
+    : undefined}
+  jsonLd={blogPosting({ title, description, url: pageURL, pubDate, updatedDate, image: ogImageURL })}
 >
   <article class="wrap post">
     <header class="measure post__header">

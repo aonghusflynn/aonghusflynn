@@ -4,6 +4,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
 import { proseImageSizes, wrapTables } from "./src/lib/markdown-plugins.ts";
+import { REDIRECTS } from "./src/lib/redirects.ts";
 
 /**
  * True when the built page carries <meta name="robots" content="...noindex...">.
@@ -24,16 +25,10 @@ export default defineConfig({
   site: "https://www.aonghusflynn.com",
   trailingSlash: "always",
   output: "static",
-  // Old WordPress URLs that moved. Static builds emit a meta-refresh page (200 in
-  // `astro preview`); T5 adds real 301s for the same pairs in public/_redirects.
-  redirects: {
-    "/cv/": "/about/",
-    "/privacy-policy-2/": "/privacy/",
-    // WP nested Javascript under Web Development; the flat slug is canonical here.
-    "/category/web-development/javascript/": "/category/javascript/",
-    // Existed on WP with no posts.
-    "/category/uncategorized/": "/blog/",
-  },
+  // Old WordPress URLs that moved (src/lib/redirects.ts). Static builds emit a
+  // meta-refresh page; Cloudflare serves the real 301s from public/_redirects
+  // (npm run redirects).
+  redirects: REDIRECTS,
   integrations: [
     sitemap({
       // Noindex pages (styleguide, archived posts, empty categories) stay out.
