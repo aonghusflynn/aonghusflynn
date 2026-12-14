@@ -3,7 +3,7 @@ title: "Killiney Hill"
 slug: "killiney-hill"
 pubDate: 2021-11-08T14:26:26
 updatedDate: 2021-11-15T17:15:23
-description: ""
+description: "A short video from Killiney Hill in south County Dublin."
 categories: ["Learning", "Video"]
 tags: []
 heroImage: null

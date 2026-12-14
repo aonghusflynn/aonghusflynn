@@ -3,7 +3,7 @@ title: "Interaction Bank: Building and protecting your brand"
 slug: "interaction-bank-building-and-protecting-your-brand"
 pubDate: 2019-07-20T21:23:53
 updatedDate: 2020-07-22T09:16:30
-description: "When someone touches your brand, whether it is your website, brick and mortar store, email or a sales call, their goodwill only goes so far. It could be said that you are an interaction bank and depending on the experience who is interacting with your brand, you will be in credit of debit. Building "
+description: "Every interaction with your brand adds credit or debt with your customers. How to build and protect your brand, one positive interaction at a time."
 categories: ["Marketing", "UX"]
 tags: ["Marketing", "Thought Leadership", "UX"]
 heroImage: null

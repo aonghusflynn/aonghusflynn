@@ -3,7 +3,7 @@ title: "Running a web team for internet marketing."
 slug: "running-a-web-team-for-internet-marketing"
 pubDate: 2020-02-01T14:51:22
 updatedDate: 2020-12-09T13:22:15
-description: "Working on the web in a team can be difficult. Sometimes you are required to deliver on large projects, such as a new feature or offer; and the rest of the time, you are doing service delivery; update a page, add a new blog post etc.. How do you reconcile both? What is the best […]"
+description: "Most work on the web falls into two categories; service delivery, or projects. This is how I believe they should be handled."
 categories: ["Productivity", "Project Management", "Web Development"]
 tags: ["delivery", "projects", "scrum", "Web"]
 heroImage: "../../assets/images/2019/01/bt5-flow.jpg"

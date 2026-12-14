@@ -3,7 +3,7 @@ title: "Micro Adventures – Live life to the (80%) MAX"
 slug: "micro-adventures-live-life-to-the-80-max"
 pubDate: 2019-01-26T22:04:16
 updatedDate: 2019-01-26T23:15:35
-description: "I have never been to the North Pole, I have never climbed Everest, I probably never will either. Yet, I love adventure. Reading about it, watching videos about it and to a really small extent, living it. I work a full time desk job, I have a family and a mortgage. So the thought of […]"
+description: "Get out there and experience the great outdoors. You don't need an expedition team to experience adventure. Just go out your front door. Like Bilbo Baggins."
 categories: ["Adventure"]
 tags: ["Bangor", "Hike", "Kayaking", "Micro-Adventure"]
 heroImage: "../../assets/images/2019/01/GOPR0153_1531087687810_high.jpg"
