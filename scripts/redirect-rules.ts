@@ -4,9 +4,15 @@
  * public/_redirects) and scripts/check-seo.ts (which asserts the built
  * _redirects matches), so the two cannot drift apart.
  * Pairs whose old and new paths are identical are dropped: a 301 to itself loops.
+ *
+ * Slashless variants (/cv, /2019/01/13/rituals, /feed) of every old URL and
+ * redirect source get their own 301 straight to the final page. Workers static
+ * assets would otherwise answer them with a 307 (temporary) to the slashed path,
+ * or a 404 where the slashed path is itself only a redirect (/feed/).
  */
 import { readFileSync } from "node:fs";
 import { REDIRECTS } from "../src/lib/redirects.ts";
+import { oldUrls } from "./old-urls.ts";
 
 const root = new URL("../", import.meta.url);
 
@@ -29,6 +35,13 @@ export function redirectRules(): string[] {
 
   for (const [from, { to }] of rules) {
     if (rules.has(to)) throw new Error(`Redirect chain: ${from} -> ${to} -> ${rules.get(to)!.to}`);
+  }
+
+  const slashed = new Set([...oldUrls().keys(), ...rules.keys()].filter((p) => p.length > 1 && p.endsWith("/")));
+  for (const path of slashed) {
+    const bare = path.slice(0, -1);
+    if (rules.has(bare)) continue;
+    rules.set(bare, { to: rules.get(path)?.to ?? path, status: "301" });
   }
 
   return [...rules]
