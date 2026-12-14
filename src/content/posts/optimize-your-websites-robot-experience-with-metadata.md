@@ -7,6 +7,7 @@ description: "There is a lot of focus at the moment around UX on the web, and ri
 categories: ["Organic Digital Marketing", "SEO", "Web Development"]
 tags: []
 heroImage: "../../assets/images/2020/02/IMG_1984.jpg"
+heroAlt: "A small orange and white robot built from a construction kit, standing on a wooden table"
 originalUrl: "https://www.aonghusflynn.com/2020/02/01/optimize-your-websites-robot-experience-with-metadata/"
 permalink: "/2020/02/01/optimize-your-websites-robot-experience-with-metadata/"
 status: "todo"   # keep | refresh | merge | archive  (set during content review)
@@ -21,11 +22,11 @@ The Googlebot is the crawler that reads web pages and follows links to your othe
 
 The Googlebot reads the content on your website, but it also reads metadata that the typical user doesn’t see. For example, the page description is what the Googlebot pulls from the pages metadata to display on the search engine results page (SERP).
 
-![](../../assets/images/2019/11/Screenshot-2019-11-23-at-11.50.45.png)
+![Page source showing Nike's meta description tag: 'Inspiring the world's athletes, Nike delivers innovative products, experiences and services.'](../../assets/images/2019/11/Screenshot-2019-11-23-at-11.50.45.png)
 
 NIke’s Meta Description, something the user doesn’t normally see.
 
-![](../../assets/images/2019/11/Screenshot-2019-11-23-at-11.48.15.png)
+![Google result for Nike, titled 'Nike. Just Do It. Nike.com IE', with that same description shown underneath](../../assets/images/2019/11/Screenshot-2019-11-23-at-11.48.15.png)
 
 The Search engine result
 

@@ -17,6 +17,8 @@ const schema = ({ image }: SchemaContext) =>
     categories: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
     heroImage: image().nullish(),
+    // Alt text for heroImage; also used for og:image:alt and twitter:image:alt.
+    heroAlt: z.string().default(""),
     originalUrl: z.url().optional(),
     // Old WordPress path that must keep resolving, e.g. /2019/01/13/rituals/
     permalink: z.string().regex(/^\/.*\/$/, "permalink must start and end with /"),

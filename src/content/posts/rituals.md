@@ -7,6 +7,7 @@ description: "January every year is a month of new beginnings and self-improveme
 categories: ["Productivity"]
 tags: []
 heroImage: "../../assets/images/2019/01/image.jpg"
+heroAlt: "Five pebbles balanced in a stack on a boulder, with a rocky shoreline and sea blurred behind"
 originalUrl: "https://www.aonghusflynn.com/2019/01/13/rituals/"
 permalink: "/2019/01/13/rituals/"
 status: "todo"   # keep | refresh | merge | archive  (set during content review)

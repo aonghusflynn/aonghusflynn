@@ -38,7 +38,7 @@ interface Props {
 const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
 const link = (p?: Post) => (p ? { href: p.data.permalink, title: p.data.title } : undefined);
-const { heroImage } = post.data;
+const { heroImage, heroAlt } = post.data;
 ---
 
 <PostLayout
@@ -48,7 +48,7 @@ const { heroImage } = post.data;
   updatedDate={post.data.updatedDate}
   readingTime={readingTime(post.body ?? "")}
   categories={categoryLinks(post.data.categories)}
-  heroImage={heroImage ? { src: heroImage, alt: "" } : undefined}
+  heroImage={heroImage ? { src: heroImage, alt: heroAlt } : undefined}
   prev={link(prev)}
   next={link(next)}
   canonical={post.data.permalink}
