@@ -3,7 +3,7 @@ title: "Optimize your websites Robot experience with Metadata"
 slug: "optimize-your-websites-robot-experience-with-metadata"
 pubDate: 2020-02-01T14:58:00
 updatedDate: 2021-03-16T15:31:36
-description: "There is a lot of focus at the moment around UX on the web, and rightly so. Googles guidelines are basically create websites for your users and don’t try to ‘game’ the system. In other words, write good content and make your websites easy to use. This should always be the baseline. Don’t create a […"
+description: "People are not the only ones to visit your websites, make sure that bots and APIs can also get the most out of your content."
 categories: ["Organic Digital Marketing", "SEO", "Web Development"]
 tags: []
 heroImage: "../../assets/images/2020/02/IMG_1984.jpg"

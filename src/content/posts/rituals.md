@@ -3,7 +3,7 @@ title: "Rituals – The key to forming habits and being more productive every da
 slug: "rituals"
 pubDate: 2019-01-13T21:20:38
 updatedDate: 2019-01-25T14:30:35
-description: "January every year is a month of new beginnings and self-improvement. There are many self help books and methodologies out there. A common theme in a lot of these is habit. So for example there is Charles Duhigg’s The Power of Habit or there is The 7 Habits of Highly Effective People by Stephen R. ["
+description: "Rituals help you form habits. Habits help you become more productive. Forming a ritual around a task that you must do, but don't want to, is the way to go."
 categories: ["Productivity"]
 tags: []
 heroImage: "../../assets/images/2019/01/image.jpg"

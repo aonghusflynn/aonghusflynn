@@ -3,7 +3,7 @@ title: "Component based web systems"
 slug: "component-based-web-systems"
 pubDate: 2019-01-12T16:57:47
 updatedDate: 2019-01-13T21:30:17
-description: "The Web as a platform is all the rage these days. It’s not hard to see why. With the ability to create web apps in a matter of hours with very little experience in coding, it will soon be the de facto way to build applications. It even looks like the war between web based […]"
+description: "A brief overview of Web Component systems, covering React, Polymer and the proposed web component specification."
 categories: ["Javascript", "Web Development"]
 tags: ["Components", "JS", "Polymer", "React", "Web"]
 heroImage: "../../assets/images/2019/01/DSC_545.png"
