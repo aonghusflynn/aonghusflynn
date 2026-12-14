@@ -7,6 +7,7 @@ description: "The Web as a platform is all the rage these days. It’s not hard 
 categories: ["Javascript", "Web Development"]
 tags: ["Components", "JS", "Polymer", "React", "Web"]
 heroImage: "../../assets/images/2019/01/DSC_545.png"
+heroAlt: "A tall tower built from colourful toy bricks on a play mat, with toy cars and figures scattered around it"
 originalUrl: "https://www.aonghusflynn.com/2019/01/12/component-based-web-systems/"
 permalink: "/2019/01/12/component-based-web-systems/"
 status: "todo"   # keep | refresh | merge | archive  (set during content review)
@@ -25,7 +26,7 @@ Components are becoming popular as it allows companies to create block of UI tha
 
 React components can be shared between applications and sites. There are many sites out there that even offer [UI libraries](https://blog.bitsrc.io/11-react-component-libraries-you-should-know-178eb1dd6aa4) of React components.
 
-![Polymer](../../assets/images/2019/01/Screenshot-2019-01-12-at-17.50.01.png)
+![Polymer website banner announcing Polymer 3.0, with JavaScript modules and npm support](../../assets/images/2019/01/Screenshot-2019-01-12-at-17.50.01.png)
 
 Polymer
 
@@ -33,7 +34,7 @@ Polymer
 
 [Webcomponents.org](https://www.webcomponents.org/) is the home for a W3C project that aims to make web components a standard. It outlines 4 specifications that make up web components; Custom Elements, Shadow DOM, ES Modules and HTML Templates.
 
-![Webcomponents.org](../../assets/images/2019/01/Screenshot-2019-01-12-at-18.00.25.png)
+![Webcomponents.org header with a search box for custom elements and categories such as calendar, routing and layout](../../assets/images/2019/01/Screenshot-2019-01-12-at-18.00.25.png)
 
 Custom elements allow developers to create custom HTML tags. So for example, you could create an element called `<my-side-navigation>` that would render a side navigation on your site. You could then share it with your other sites.
 

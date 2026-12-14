@@ -7,6 +7,7 @@ description: "I have never been to the North Pole, I have never climbed Everest,
 categories: ["Adventure"]
 tags: ["Bangor", "Hike", "Kayaking", "Micro-Adventure"]
 heroImage: "../../assets/images/2019/01/GOPR0153_1531087687810_high.jpg"
+heroAlt: "A man in a dark hooded jacket and cap holding his hat against the wind on a rocky mountain top"
 originalUrl: "https://www.aonghusflynn.com/2019/01/26/micro-adventures-live-life-to-the-80-max/"
 permalink: "/2019/01/26/micro-adventures-live-life-to-the-80-max/"
 status: "todo"   # keep | refresh | merge | archive  (set during content review)
@@ -25,7 +26,7 @@ Being in a kayak brings you closer to the water than you can normally get, witho
 
 I have had some amazing adventures kayaking, from visiting abandoned islands off the west coast of Ireland to kayaking under the Golden Gate bridge.
 
-![](../../assets/images/2019/01/DSCN0031.jpg)
+![A woman sitting by a kayak on a dark sand beach below the bridge, with a second kayak in the foreground](../../assets/images/2019/01/DSCN0031.jpg)
 
 Under the Golden Gate Bridge
 
@@ -35,7 +36,7 @@ More recently, I have taken up hiking and I try to do one or two “large” hik
 
 I was exhausted by the end of it, but there is something about being on your own in the wilderness. However, food that you make yourself, on your own camp site, after a long days hike, is the best tasting food there is.
 
-![](../../assets/images/2019/01/Screenshot-2019-01-26-at-22.46.03.png)
+![Map with the route marked in blue, running north from near Newport through the national park towards Bangor](../../assets/images/2019/01/Screenshot-2019-01-26-at-22.46.03.png)
 
 The Bangor Trail in Ballycroy National Park, Mayo, Ireland.
 

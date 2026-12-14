@@ -7,6 +7,7 @@ description: "Working on the web in a team can be difficult. Sometimes you are r
 categories: ["Productivity", "Project Management", "Web Development"]
 tags: ["delivery", "projects", "scrum", "Web"]
 heroImage: "../../assets/images/2019/01/bt5-flow.jpg"
+heroAlt: "Flow diagram of a site: the homepage leads to login and register, then profile, teams, venue and match editing, with email and invite steps"
 originalUrl: "https://www.aonghusflynn.com/2020/02/01/running-a-web-team-for-internet-marketing/"
 permalink: "/2020/02/01/running-a-web-team-for-internet-marketing/"
 status: "todo"   # keep | refresh | merge | archive  (set during content review)
