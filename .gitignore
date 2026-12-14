@@ -4,3 +4,6 @@ dist/
 .astro/
 .env
 .lighthouseci/
+
+# Wrangler local state (wrangler dev)
+.wrangler/
